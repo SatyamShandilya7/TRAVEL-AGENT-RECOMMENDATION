@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 990 380" role="img" aria-labelledby="title desc">
+  <title id="title">LangGraph conversation routing</title>
+  <desc id="desc">Every request follows START, Guardrail, Supervisor, one selected capability, then END.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#5b4ce8"/></marker></defs>
+  <g font-family="Arial" text-anchor="middle" fill="#172033">
+    <rect x="426" y="16" width="140" height="38" rx="19" fill="#e9e5ff" stroke="#5b4ce8" stroke-width="2"/><text x="496" y="41" font-size="16">START</text>
+    <path d="M496 54V86" stroke="#5b4ce8" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="372" y="90" width="248" height="66" rx="10" fill="#fff2f2" stroke="#d64242" stroke-width="2"/><text x="496" y="117" font-size="17">Guardrail node</text><text x="496" y="139" font-size="12">input validation + unsafe-content check</text>
+    <path d="M496 156V190" stroke="#5b4ce8" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="372" y="194" width="248" height="56" rx="10" fill="#f4f1ff" stroke="#5b4ce8" stroke-width="2"/><text x="496" y="218" font-size="17">Supervisor node</text><text x="496" y="238" font-size="12">stage → keyword → Gemini fallback</text>
+    <path d="M405 250L130 298 M450 250L325 298 M496 250V298 M542 250L670 298 M587 250L865 298" stroke="#5b4ce8" stroke-width="2" marker-end="url(#arrow)"/>
+    <g font-size="14"><rect x="62" y="302" width="136" height="46" rx="8" fill="#effcf9" stroke="#079b90"/><text x="130" y="330">Recommend</text><rect x="257" y="302" width="136" height="46" rx="8" fill="#effcf9" stroke="#079b90"/><text x="325" y="330">Itinerary</text><rect x="428" y="302" width="136" height="46" rx="8" fill="#fff9ec" stroke="#c97b00"/><text x="496" y="330">Budget</text><rect x="602" y="302" width="136" height="46" rx="8" fill="#effcf9" stroke="#079b90"/><text x="670" y="330">Q&amp;A</text><rect x="797" y="302" width="136" height="46" rx="8" fill="#f5f7fb" stroke="#8b95a8"/><text x="865" y="330">Off-topic</text></g>
+    <text x="496" y="374" font-size="12" fill="#59647b">Every capability node returns to END. A later browser request resumes through saved ChatState.</text>
+  </g>
+</svg>

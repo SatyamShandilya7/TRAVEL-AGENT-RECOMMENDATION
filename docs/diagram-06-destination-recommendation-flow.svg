@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 270" role="img" aria-labelledby="title desc">
+  <title id="title">Destination recommendation flow</title>
+  <desc id="desc">A travel preference request is interpreted by Gemini, normalized to source categories, scored by CityIndex, filtered to supported cities, and awaits a chosen destination.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L8 3z" fill="#6672bd"/></marker>
+    <style>.t{font:700 17px Arial,sans-serif;fill:#172033;text-anchor:middle}.s{font:14px Arial,sans-serif;fill:#172033;text-anchor:middle}</style>
+  </defs>
+  <rect width="1320" height="270" rx="16" fill="#fbfcff"/>
+  <path d="M203 135H225 M423 135H445 M643 135H665 M863 135H885 M1083 135H1105" stroke="#6672bd" stroke-width="3" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="15" y="76" width="188" height="118" rx="14" fill="#f4f1ff" stroke="#c8bcff" stroke-width="2"/><text class="t" x="109" y="116">User preference</text><text class="s" x="109" y="142">“beach trip in west India”</text>
+    <rect x="225" y="76" width="198" height="118" rx="14" fill="#effcf9" stroke="#9ce0d9" stroke-width="2"/><text class="t" x="324" y="110">Gemini extracts</text><text class="s" x="324" y="138">categories + region JSON</text>
+    <rect x="445" y="76" width="198" height="118" rx="14" fill="#f4f1ff" stroke="#c8bcff" stroke-width="2"/><text class="t" x="544" y="112">Alias source</text><text class="s" x="544" y="140">category labels</text>
+    <rect x="665" y="76" width="198" height="118" rx="14" fill="#fff9ec" stroke="#f0cc8a" stroke-width="2"/><text class="t" x="764" y="112">CityIndex score</text><text class="s" x="764" y="140">+ region filter</text>
+    <rect x="885" y="76" width="198" height="118" rx="14" fill="#effcf9" stroke="#9ce0d9" stroke-width="2"/><text class="t" x="984" y="112">Top 3 supported</text><text class="s" x="984" y="140">cities</text>
+    <rect x="1105" y="76" width="198" height="118" rx="14" fill="#f4f1ff" stroke="#c8bcff" stroke-width="2"/><text class="t" x="1204" y="112">Await explicit</text><text class="s" x="1204" y="140">city choice</text>
+  </g>
+</svg>

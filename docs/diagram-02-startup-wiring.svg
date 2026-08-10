@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 230" role="img" aria-labelledby="title desc">
+  <title id="title">QuanTrip AI startup and dependency wiring</title>
+  <desc id="desc">Environment configuration feeds FastAPI setup, which loads JSONL documents, builds or loads Chroma, creates services, and compiles ChatBrain.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L8 3z" fill="#6672bd"/></marker>
+    <style>
+      .label{font:700 18px Arial,sans-serif;fill:#172033;text-anchor:middle}.sub{font:14px Arial,sans-serif;fill:#172033;text-anchor:middle}.code{font:700 15px 'Courier New',monospace;fill:#172033;text-anchor:middle}
+    </style>
+  </defs>
+  <rect width="1200" height="230" rx="16" fill="#fbfcff"/>
+  <path d="M184 115H218 M384 115H418 M584 115H618 M784 115H818 M984 115H1018" stroke="#6672bd" stroke-width="3" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="18" y="55" width="166" height="120" rx="14" fill="#f4f1ff" stroke="#c8bcff" stroke-width="2"/>
+    <text class="code" x="101" y="100">.env</text><text class="code" x="101" y="126">GEMINI_API_KEY</text>
+    <rect x="218" y="55" width="166" height="120" rx="14" fill="#f4f1ff" stroke="#c8bcff" stroke-width="2"/>
+    <text class="label" x="301" y="100">FastAPI</text><text class="code" x="301" y="126">setup()</text>
+    <rect x="418" y="55" width="166" height="120" rx="14" fill="#fff9ec" stroke="#f0cc8a" stroke-width="2"/>
+    <text class="label" x="501" y="98">Load JSONL</text><text class="sub" x="501" y="124">documents</text>
+    <rect x="618" y="55" width="166" height="120" rx="14" fill="#fff9ec" stroke="#f0cc8a" stroke-width="2"/>
+    <text class="label" x="701" y="98">Build / load</text><text class="sub" x="701" y="124">Chroma</text>
+    <rect x="818" y="55" width="166" height="120" rx="14" fill="#effcf9" stroke="#9ce0d9" stroke-width="2"/>
+    <text class="label" x="901" y="98">Create AI</text><text class="sub" x="901" y="124">services</text>
+    <rect x="1018" y="55" width="166" height="120" rx="14" fill="#f4f1ff" stroke="#c8bcff" stroke-width="2"/>
+    <text class="label" x="1101" y="95">Register tools</text><text class="sub" x="1101" y="121">compile ChatBrain</text>
+  </g>
+</svg>

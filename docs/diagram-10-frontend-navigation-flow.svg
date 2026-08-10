@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1110 270" role="img" aria-labelledby="title desc">
+  <title id="title">Frontend page delivery and navigation flow</title>
+  <desc id="desc">A browser requests the landing page, receives static HTML and CSS, follows Start Chat, and receives the chat page and shared stylesheet.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L8 3z" fill="#6672bd"/></marker>
+    <style>.t{font:700 17px Arial,sans-serif;fill:#1e64b1;text-anchor:middle}.s{font:14px Arial,sans-serif;fill:#1e64b1;text-anchor:middle}.code{font:700 15px 'Courier New',monospace;fill:#1e64b1;text-anchor:middle}</style>
+  </defs>
+  <rect width="1110" height="270" rx="16" fill="#fbfcff"/>
+  <path d="M203 135H225 M423 135H445 M643 135H665 M863 135H885" stroke="#6672bd" stroke-width="3" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="15" y="76" width="188" height="118" rx="14" fill="#eff7ff" stroke="#a7ceff" stroke-width="2"/><text class="code" x="109" y="122">GET /</text>
+    <rect x="225" y="76" width="198" height="118" rx="14" fill="#eff7ff" stroke="#a7ceff" stroke-width="2"/><text class="code" x="324" y="110">index.html</text><text class="s" x="324" y="138">+ style.css</text>
+    <rect x="445" y="76" width="198" height="118" rx="14" fill="#eff7ff" stroke="#a7ceff" stroke-width="2"/><text class="t" x="544" y="110">User clicks</text><text class="s" x="544" y="138">Start Chat</text>
+    <rect x="665" y="76" width="198" height="118" rx="14" fill="#eff7ff" stroke="#a7ceff" stroke-width="2"/><text class="code" x="764" y="122">GET /chatbot</text>
+    <rect x="885" y="76" width="210" height="118" rx="14" fill="#eff7ff" stroke="#a7ceff" stroke-width="2"/><text class="code" x="990" y="110">chat.html</text><text class="s" x="990" y="138">+ style.css</text>
+  </g>
+</svg>

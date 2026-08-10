@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 265" role="img" aria-labelledby="title desc">
+  <title id="title">Browser to response request lifecycle</title>
+  <desc id="desc">The browser posts a chat message to FastAPI, which restores session state, invokes ChatBrain and a selected service, saves state, and returns JSON.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#5b4ce8"/></marker></defs>
+  <g font-family="Arial" font-size="14" fill="#172033" text-anchor="middle">
+    <rect x="20" y="24" width="150" height="42" rx="8" fill="#eff7ff" stroke="#2677d8"/><text x="95" y="50">Browser chat UI</text>
+    <rect x="225" y="24" width="150" height="42" rx="8" fill="#f4f1ff" stroke="#5b4ce8"/><text x="300" y="50">FastAPI /chat</text>
+    <rect x="430" y="24" width="150" height="42" rx="8" fill="#f4f1ff" stroke="#5b4ce8"/><text x="505" y="50">SESSIONS state</text>
+    <rect x="635" y="24" width="150" height="42" rx="8" fill="#f4f1ff" stroke="#5b4ce8"/><text x="710" y="50">ChatBrain</text>
+    <rect x="840" y="24" width="120" height="42" rx="8" fill="#effcf9" stroke="#079b90"/><text x="900" y="50">Service / RAG</text>
+    <path d="M95 66V238 M300 66V238 M505 66V238 M710 66V238 M900 66V238" stroke="#cfd6e8" stroke-dasharray="5 5"/>
+    <path d="M95 91H292" stroke="#5b4ce8" stroke-width="2" marker-end="url(#arrow)"/><text x="195" y="86" font-size="12">POST /chat: session_id, message</text>
+    <path d="M300 121H497" stroke="#5b4ce8" stroke-width="2" marker-end="url(#arrow)"/><text x="400" y="116" font-size="12">get existing state / {}</text>
+    <path d="M505 151H702" stroke="#5b4ce8" stroke-width="2" marker-end="url(#arrow)"/><text x="604" y="146" font-size="12">state with user_message</text>
+    <path d="M710 181H892" stroke="#079b90" stroke-width="2" marker-end="url(#arrow)"/><text x="801" y="176" font-size="12">one selected capability</text>
+    <path d="M900 211H718" stroke="#079b90" stroke-width="2" marker-end="url(#arrow)"/><text x="809" y="206" font-size="12">plain-text result</text>
+    <path d="M710 233H513" stroke="#5b4ce8" stroke-width="2" marker-end="url(#arrow)"/><text x="610" y="228" font-size="12">updated ChatState</text>
+    <path d="M505 254H103" stroke="#2677d8" stroke-width="2" marker-end="url(#arrow)"/><text x="304" y="249" font-size="12">JSON { reply } → client formats and visually streams it</text>
+  </g>
+</svg>

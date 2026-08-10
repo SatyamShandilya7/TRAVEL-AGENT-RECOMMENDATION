@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuanTrip AI — Your Smart Travel Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="/static/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="/static/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/static/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="brand"><span class="logo">Q</span><span>QuanTrip <span class="accent">AI</span></span></div>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#stack">Tech</a>
+      <button class="icon-btn" id="themeToggle" title="Toggle theme">🌙</button>
+      <a class="btn btn-primary" href="/chatbot">Start Chat →</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <span class="pill">✨ AI-powered travel planning</span>
+    <h1>Plan smarter trips with an AI travel agent</h1>
+    <p class="sub">Personalized destination picks, day-by-day itineraries and instant budget
+      estimates — grounded in a curated travel knowledge base using RAG, LangChain &amp; LangGraph.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="/chatbot">🧭 Start Planning</a>
+      <a class="btn btn-ghost" href="#features">Explore features</a>
+    </div>
+  </header>
+
+  <section class="section" id="features">
+    <h2>What QuanTrip can do</h2>
+    <p class="lead">One chatbot, four travel superpowers.</p>
+    <div class="features">
+      <div class="card"><div class="ico">📍</div><h3>Place Recommendation</h3>
+        <p>Share your vibe — mountains, beaches, heritage, nightlife — and get the best-matching cities.</p></div>
+      <div class="card"><div class="ico">🗺️</div><h3>Smart Itinerary</h3>
+        <p>A realistic day-by-day plan built only from real places, with nearby spots and local food.</p></div>
+      <div class="card"><div class="ico">💰</div><h3>Budget Estimator</h3>
+        <p>Instant low / medium / high estimates for hotel, food, travel and activities.</p></div>
+      <div class="card"><div class="ico">💬</div><h3>Ask Anything</h3>
+        <p>Best time to visit, what to eat, what to pack — grounded, friendly answers.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <h2>How it works</h2>
+    <p class="lead">A safe, predictable agent — routed by LangGraph, grounded by RAG.</p>
+    <div class="features">
+      <div class="card"><div class="ico">1️⃣</div><h3>Understand</h3>
+        <p>Your message is guarded and routed to the right skill — recommend, itinerary, budget or Q&amp;A.</p></div>
+      <div class="card"><div class="ico">2️⃣</div><h3>Retrieve</h3>
+        <p>Relevant places and city blogs are pulled from Chroma vector collections.</p></div>
+      <div class="card"><div class="ico">3️⃣</div><h3>Generate</h3>
+        <p>The LLM crafts a warm, grounded reply using only the retrieved facts.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="stack">
+    <h2>Built with</h2>
+    <p class="lead">A modern GenAI stack for retrieval-grounded conversations.</p>
+    <div class="badges">
+      <span class="badge">FastAPI</span><span class="badge">LangChain</span>
+      <span class="badge">LangGraph</span><span class="badge">Chroma</span>
+      <span class="badge">HuggingFace</span><span class="badge">Gemini</span>
+      <span class="badge">RAG</span><span class="badge">Guardrails</span>
+    </div>
+    <div class="cta" style="margin-top:36px;">
+      <a class="btn btn-primary" href="/chatbot">Try QuanTrip AI now →</a>
+    </div>
+  </section>
+
+  <footer class="footer">QuanTrip AI · Capstone Project by Team Vision Vanguards · FastAPI + LangGraph + RAG</footer>
+
+  <script>
+    const root=document.documentElement;
+    root.setAttribute("data-theme", localStorage.getItem("qt_theme")||"light");
+    const tbtn=document.getElementById("themeToggle");
+    function paint(){ tbtn.textContent = root.getAttribute("data-theme")==="dark" ? "☀️" : "🌙"; }
+    paint();
+    tbtn.addEventListener("click", ()=>{ const n=root.getAttribute("data-theme")==="dark"?"light":"dark"; root.setAttribute("data-theme",n); localStorage.setItem("qt_theme",n); paint(); });
+  </script>
+</body>
+</html>

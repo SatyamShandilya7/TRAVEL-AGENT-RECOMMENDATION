@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuanTrip AI — Chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="/static/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="/static/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/static/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="logo">Q</span><span>QuanTrip <span class="accent">AI</span></span></div>
+      <button class="new-chat" id="newChat">＋ New Chat</button>
+      <div class="side-label">Preferences</div>
+      <button class="side-item" id="themeItem"><span id="themeIcon">🌙</span> <span id="themeLabel">Dark mode</span></button>
+      <div class="sidebar-spacer"></div>
+      <div class="side-foot">
+        <div class="avatar-dot">V</div>
+        <div><div class="name">Vision Vanguards</div><div class="role">Travel Assistant</div></div>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <main class="main">
+      <div class="topbar">
+        <div class="title">
+          <button class="icon-btn hamburger" id="hamburger" aria-label="Menu">☰</button>
+          <span class="dot"></span> Travel Assistant
+        </div>
+        <div class="right">
+          <a class="home-link" href="/">🏠 Home</a>
+          <button class="icon-btn" id="themeToggle" title="Toggle theme">🌙</button>
+        </div>
+      </div>
+
+      <div class="messages" id="messages">
+        <div class="thread" id="thread">
+          <div class="welcome" id="welcome">
+            <div class="spark">🧭</div>
+            <h1>Hi! I'm your QuanTrip travel buddy 🌍</h1>
+            <p>Recommend a place, plan an itinerary, estimate a budget, or ask a travel question.
+               Pick one below, or just type.</p>
+            <div class="starters" id="starters">
+              <button class="starter" data-msg="I'd like a destination recommendation">
+                <span class="s-ico">📍</span>
+                <span class="s-txt"><strong>Recommend a place</strong><span>Find your perfect destination</span></span>
+              </button>
+              <button class="starter" data-msg="I want to plan a trip itinerary">
+                <span class="s-ico">🗺️</span>
+                <span class="s-txt"><strong>Plan an itinerary</strong><span>A day-by-day travel plan</span></span>
+              </button>
+              <button class="starter" data-msg="I want a budget estimate">
+                <span class="s-ico">💰</span>
+                <span class="s-txt"><strong>Estimate a budget</strong><span>Costs for your whole trip</span></span>
+              </button>
+              <button class="starter" data-msg="I have a question about travel">
+                <span class="s-ico">💬</span>
+                <span class="s-txt"><strong>Ask a question</strong><span>Food, weather, tips &amp; more</span></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="composer-wrap">
+        <div class="composer">
+          <input id="input" type="text" autocomplete="off"
+                 placeholder="Ask me to plan a trip, suggest a place, estimate a budget…" />
+          <button class="send-btn" id="send" aria-label="Send">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M22 2 11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <div class="foot-hint">QuanTrip can make mistakes — please verify timings & prices before booking.</div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    /* theme */
+    const root=document.documentElement;
+    root.setAttribute("data-theme", localStorage.getItem("qt_theme")||"light");
+    const tbtn=document.getElementById("themeToggle"), tIcon=document.getElementById("themeIcon"), tLabel=document.getElementById("themeLabel");
+    function paintTheme(){ const d=root.getAttribute("data-theme")==="dark"; tbtn.textContent=d?"☀️":"🌙"; tIcon.textContent=d?"☀️":"🌙"; tLabel.textContent=d?"Light mode":"Dark mode"; }
+    function toggleTheme(){ const n=root.getAttribute("data-theme")==="dark"?"light":"dark"; root.setAttribute("data-theme",n); localStorage.setItem("qt_theme",n); paintTheme(); }
+    paintTheme(); tbtn.addEventListener("click",toggleTheme); document.getElementById("themeItem").addEventListener("click",toggleTheme);
+
+    /* mobile sidebar */
+    const sidebar=document.getElementById("sidebar"), scrim=document.getElementById("scrim");
+    document.getElementById("hamburger").addEventListener("click",()=>{sidebar.classList.toggle("open");scrim.classList.toggle("show");});
+    scrim.addEventListener("click",()=>{sidebar.classList.remove("open");scrim.classList.remove("show");});
+
+    /* session */
+    function newId(){ return "sess-"+Math.random().toString(36).slice(2)+Date.now(); }
+    let sessionId=newId();
+    async function resetBackend(id){ try{ await fetch("/reset",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({session_id:id})}); }catch(e){} }
+
+    const thread=document.getElementById("thread"), messages=document.getElementById("messages");
+    const inputEl=document.getElementById("input"), sendBtn=document.getElementById("send");
+
+    let welcomeGone=false;
+    function removeWelcome(){ const w=document.getElementById("welcome"); if(w){ w.style.transition="opacity .25s, transform .25s"; w.style.opacity=0; w.style.transform="translateY(-8px)"; setTimeout(()=>w.remove(),250);} welcomeGone=true; }
+
+    /* ---------- rich formatting ---------- */
+    function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+    function inline(s){
+      return s.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")
+              .replace(/(^|[^*])\*(?!\s)([^*]+?)\*(?!\*)/g,"$1<em>$2</em>")
+              .replace(/`([^`]+?)`/g,"<code>$1</code>")
+              .replace(/(Rs\s?[\d,]+)/g,'<span class="price">$1</span>');
+    }
+    function formatBot(text){
+      const lines=esc(text).split("\n"); let html="",listOpen=false;
+      const close=()=>{ if(listOpen){ html+="</ul>"; listOpen=false; } };
+      for(let raw of lines){
+        const line=raw.trim(); if(!line){ close(); continue; }
+        if(/^Day\s*\d+\s*[|\-–:]/i.test(line)){ close(); html+=`<div class="day-head">${inline(line)}</div>`; continue; }
+        if(/^[-=_]{4,}$/.test(line)){ close(); html+="<hr>"; continue; }
+        let mlab=line.match(/^(Highlight of the day|Highlight|Tip|Note)\s*[:\-]\s*(.*)$/i);
+        if(mlab){ close(); const label=mlab[1].replace(/ of the day/i,""); const icon=/tip/i.test(label)?"💡":/note/i.test(label)?"📌":"⭐";
+          html+=`<div class="chip"><span class="chip-ico">${icon}</span><span><b>${label}:</b> ${inline(mlab[2])}</span></div>`; continue; }
+        let mnum=line.match(/^(\d+)[.)]\s+(.*)$/);
+        if(mnum){ close(); html+=`<div class="numrow"><span class="num">${mnum[1]}</span><span>${inline(mnum[2])}</span></div>`; continue; }
+        if(/^[-•]\s+/.test(line)){ if(!listOpen){ html+="<ul>"; listOpen=true; } html+=`<li>${inline(line.replace(/^[-•]\s+/,""))}</li>`; continue; }
+        close(); html+=`<p>${inline(line)}</p>`;
+      }
+      close(); return html;
+    }
+
+    function addUser(text){
+      if(!welcomeGone) removeWelcome();
+      const wrap=document.createElement("div"); wrap.className="msg user";
+      wrap.innerHTML='<div class="avatar">🧑</div><div class="bubble"></div>';
+      wrap.querySelector(".bubble").textContent=text;
+      thread.appendChild(wrap); scrollDown();
+    }
+
+    function addBotShell(){
+      if(!welcomeGone) removeWelcome();
+      const wrap=document.createElement("div"); wrap.className="msg bot";
+      wrap.innerHTML='<div class="avatar">🤖</div><div class="bubble"></div>';
+      thread.appendChild(wrap); scrollDown();
+      return { wrap, bubble: wrap.querySelector(".bubble") };
+    }
+    function scrollDown(){ messages.scrollTop=messages.scrollHeight; }
+
+    /* shimmer skeleton while waiting */
+    function addSkeleton(){
+      const wrap=document.createElement("div"); wrap.className="msg bot skeleton"; wrap.id="skeleton";
+      wrap.innerHTML='<div class="avatar">🤖</div><div class="bubble"><div class="sk-line w1"></div><div class="sk-line w2"></div><div class="sk-line w3"></div></div>';
+      thread.appendChild(wrap); scrollDown();
+    }
+    function removeSkeleton(){ const s=document.getElementById("skeleton"); if(s) s.remove(); }
+
+    /* word-by-word streaming reveal */
+    function streamWords(wrap, bubble, text){
+      wrap.classList.add("streaming");
+      const words = text.split(/(\s+)/);
+      let i=0, acc="";
+      const step = () => {
+        acc += words.slice(i, i+2).join(""); i+=2;
+        bubble.innerHTML = formatBot(acc);
+        scrollDown();
+        if(i < words.length){ setTimeout(step, 28); }
+        else { wrap.classList.remove("streaming"); bubble.innerHTML=formatBot(text); scrollDown(); }
+      };
+      step();
+    }
+
+    function setBusy(b){ sendBtn.disabled=b; inputEl.disabled=b; }
+    async function send(message){
+      message=(message||"").trim(); if(!message) return;
+      sendBtn.classList.add("launch"); setTimeout(()=>sendBtn.classList.remove("launch"),500);
+
+      addUser(message); inputEl.value=""; setBusy(true); addSkeleton();
+      try{
+        const res=await fetch("/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({session_id:sessionId,message})});
+        const data=await res.json();
+        removeSkeleton();
+        const { wrap, bubble } = addBotShell();
+        const reply = data.reply || "Sorry, I didn't get that.";
+        if(reply.length > 900){ bubble.innerHTML=formatBot(reply); scrollDown(); }
+        else { streamWords(wrap, bubble, reply); }
+      }catch(e){
+        removeSkeleton();
+        const { bubble } = addBotShell();
+        bubble.innerHTML=formatBot("⚠️ Connection error. Please make sure the server is running and try again.");
+      }
+      finally{ setBusy(false); inputEl.focus(); }
+    }
+
+    sendBtn.addEventListener("click",()=>send(inputEl.value));
+    inputEl.addEventListener("keydown",e=>{ if(e.key==="Enter") send(inputEl.value); });
+    document.getElementById("starters").addEventListener("click",async e=>{ const b=e.target.closest(".starter"); if(!b) return; await resetBackend(sessionId); send(b.dataset.msg); });
+    document.getElementById("newChat").addEventListener("click",async()=>{ await resetBackend(sessionId); location.reload(); });
+    inputEl.focus();
+  </script>
+</body>
+</html>

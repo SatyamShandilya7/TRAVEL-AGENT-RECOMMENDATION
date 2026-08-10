@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1110 270" role="img" aria-labelledby="title desc">
+  <title id="title">Budget estimation flow</title>
+  <desc id="desc">Trip inputs are normalized and passed through deterministic arithmetic, including city factors, miscellaneous costs, and an uncertainty range.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L8 3z" fill="#6672bd"/></marker>
+    <style>.t{font:700 17px Arial,sans-serif;fill:#172033;text-anchor:middle}.s{font:14px Arial,sans-serif;fill:#172033;text-anchor:middle}</style>
+  </defs>
+  <rect width="1110" height="270" rx="16" fill="#fbfcff"/>
+  <path d="M203 135H225 M423 135H445 M643 135H665 M863 135H885" stroke="#6672bd" stroke-width="3" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="15" y="76" width="188" height="118" rx="14" fill="#f4f1ff" stroke="#c8bcff" stroke-width="2"/><text class="t" x="109" y="110">City + duration</text><text class="s" x="109" y="138">travelers + tier</text>
+    <rect x="225" y="76" width="198" height="118" rx="14" fill="#fff9ec" stroke="#f0cc8a" stroke-width="2"/><text class="t" x="324" y="110">Normalize tier</text><text class="s" x="324" y="138">low / medium / high</text>
+    <rect x="445" y="76" width="198" height="118" rx="14" fill="#effcf9" stroke="#9ce0d9" stroke-width="2"/><text class="t" x="544" y="110">Rate × factor</text><text class="s" x="544" y="138">× travelers</text>
+    <rect x="665" y="76" width="198" height="118" rx="14" fill="#f4f1ff" stroke="#c8bcff" stroke-width="2"/><text class="t" x="764" y="106">10% miscellaneous</text><text class="s" x="764" y="136">+ / − 10% range</text>
+    <rect x="885" y="76" width="210" height="118" rx="14" fill="#f4f1ff" stroke="#c8bcff" stroke-width="2"/><text class="t" x="990" y="112">Formatted INR</text><text class="s" x="990" y="140">estimate</text>
+  </g>
+</svg>

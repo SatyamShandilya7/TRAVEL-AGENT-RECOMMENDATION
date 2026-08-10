@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 980" role="img" aria-labelledby="title desc">
+  <title id="title">QuanTrip AI retrieval-augmented generation pipeline</title>
+  <desc id="desc">A two-stage diagram showing how travel data is indexed into separate places and blogs collections, then retrieved according to whether a user asks for an itinerary or a travel answer before Gemini writes a grounded reply.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f8faff"/><stop offset="1" stop-color="#f4f2ff"/></linearGradient>
+    <linearGradient id="purple" x1="0" x2="1"><stop stop-color="#5b4ce8"/><stop offset="1" stop-color="#7a5af8"/></linearGradient>
+    <linearGradient id="teal" x1="0" x2="1"><stop stop-color="#079b90"/><stop offset="1" stop-color="#14b8a6"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#24315c" flood-opacity=".12"/></filter>
+    <marker id="arrowPurple" markerWidth="12" markerHeight="12" refX="9" refY="3.5" orient="auto"><path d="M0 0 L0 7 L9 3.5z" fill="#6659df"/></marker>
+    <marker id="arrowTeal" markerWidth="12" markerHeight="12" refX="9" refY="3.5" orient="auto"><path d="M0 0 L0 7 L9 3.5z" fill="#089b91"/></marker>
+    <style>
+      .h{font:700 30px Arial,sans-serif;fill:#172033}.sub{font:16px Arial,sans-serif;fill:#59647b}.lane{font:700 19px Arial,sans-serif;fill:#263153;letter-spacing:.4px}.badge{font:700 12px Arial,sans-serif;letter-spacing:1.4px;fill:#5145c7}.title{font:700 19px Arial,sans-serif;fill:#172033;text-anchor:middle}.detail{font:14px Arial,sans-serif;fill:#59647b;text-anchor:middle}.small{font:700 13px Arial,sans-serif;fill:#172033;text-anchor:middle}.mini{font:12px Arial,sans-serif;fill:#59647b;text-anchor:middle}.arrowlabel{font:700 12px Arial,sans-serif;fill:#66718e;text-anchor:middle}.footer{font:14px Arial,sans-serif;fill:#53607e}
+    </style>
+  </defs>
+  <rect width="1600" height="980" fill="url(#bg)"/>
+  <rect x="36" y="30" width="1528" height="920" rx="28" fill="#fff" stroke="#dfe4f4" stroke-width="2"/>
+  <text class="h" x="78" y="92">QuanTrip AI — RAG pipeline</text>
+  <text class="sub" x="78" y="123">Two deliberate stages: build a searchable travel knowledge base, then retrieve only the facts useful for the current chat request.</text>
+
+  <rect x="68" y="158" width="1464" height="330" rx="22" fill="#f7f5ff" stroke="#ddd7ff" stroke-width="2"/>
+  <rect x="92" y="183" width="170" height="30" rx="15" fill="#e8e3ff"/>
+  <text class="badge" x="177" y="203" text-anchor="middle">STAGE A · INDEX</text>
+  <text class="lane" x="284" y="204">Build or refresh the knowledge base</text>
+  <text class="sub" x="284" y="229">Runs at startup or when curated source data is rebuilt</text>
+
+  <g filter="url(#shadow)">
+    <rect x="92" y="275" width="224" height="146" rx="18" fill="#fff9ec" stroke="#efc977" stroke-width="2"/>
+    <text class="title" x="204" y="329">Curated travel data</text><text class="detail" x="204" y="355">JSONL places and city guides</text><text class="detail" x="204" y="378">the project’s source of truth</text>
+
+    <rect x="370" y="275" width="224" height="146" rx="18" fill="#fff" stroke="#c9c2ff" stroke-width="2"/>
+    <text class="title" x="482" y="329">Document preparation</text><text class="detail" x="482" y="355">Readable text + useful metadata</text><text class="detail" x="482" y="378">split into place and blog records</text>
+
+    <rect x="648" y="275" width="224" height="146" rx="18" fill="#fff" stroke="#8edbd4" stroke-width="2"/>
+    <text class="title" x="760" y="329">Semantic embeddings</text><text class="detail" x="760" y="355">Turn text into comparable vectors</text><text class="detail" x="760" y="378">so meaning can be searched</text>
+
+    <rect x="926" y="258" width="568" height="180" rx="18" fill="#fff" stroke="#a9c9ff" stroke-width="2"/>
+    <text class="title" x="1210" y="295">Local vector knowledge base</text><text class="detail" x="1210" y="320">Chroma preserves two focused collections</text>
+    <rect x="958" y="342" width="240" height="68" rx="13" fill="#eff7ff" stroke="#81b7ff" stroke-width="2"/>
+    <circle cx="992" cy="376" r="16" fill="#d8ebff"/><ellipse cx="992" cy="370" rx="9" ry="4" fill="none" stroke="#2677d8" stroke-width="2"/><path d="M983 370v12c0 5 18 5 18 0v-12M983 376c0 5 18 5 18 0" fill="none" stroke="#2677d8" stroke-width="2"/>
+    <text class="small" x="1092" y="371">Places collection</text><text class="mini" x="1092" y="392">individual visitable locations</text>
+    <rect x="1222" y="342" width="240" height="68" rx="13" fill="#f2efff" stroke="#bcaeff" stroke-width="2"/>
+    <circle cx="1256" cy="376" r="16" fill="#e5dfff"/><ellipse cx="1256" cy="370" rx="9" ry="4" fill="none" stroke="#5b4ce8" stroke-width="2"/><path d="M1247 370v12c0 5 18 5 18 0v-12M1247 376c0 5 18 5 18 0" fill="none" stroke="#5b4ce8" stroke-width="2"/>
+    <text class="small" x="1356" y="371">Blogs collection</text><text class="mini" x="1356" y="392">city-level travel knowledge</text>
+  </g>
+  <path d="M316 348H360" stroke="#6659df" stroke-width="3" marker-end="url(#arrowPurple)"/><path d="M594 348H638" stroke="#6659df" stroke-width="3" marker-end="url(#arrowPurple)"/><path d="M872 348H916" stroke="#089b91" stroke-width="3" marker-end="url(#arrowTeal)"/>
+  <text class="arrowlabel" x="338" y="337">load</text><text class="arrowlabel" x="616" y="337">embed</text><text class="arrowlabel" x="894" y="337">store</text>
+
+  <rect x="68" y="525" width="1464" height="350" rx="22" fill="#f7fcfb" stroke="#c5ebe5" stroke-width="2"/>
+  <rect x="92" y="550" width="194" height="30" rx="15" fill="#dff8f4"/>
+  <text class="badge" x="189" y="570" text-anchor="middle" fill="#087a70">STAGE B · RETRIEVE</text>
+  <text class="lane" x="306" y="571">Answer one travel request with relevant facts</text>
+  <text class="sub" x="306" y="596">Runs for each itinerary or travel question; only selected context goes to the model</text>
+
+  <g filter="url(#shadow)">
+    <rect x="92" y="657" width="230" height="148" rx="18" fill="#fff" stroke="#c9c2ff" stroke-width="2"/>
+    <text class="title" x="207" y="710">Traveler message</text><text class="detail" x="207" y="738">“Plan Goa for 3 nights”</text><text class="detail" x="207" y="762">or “What is Goa known for?”</text>
+
+    <rect x="398" y="628" width="230" height="92" rx="16" fill="#eff7ff" stroke="#81b7ff" stroke-width="2"/>
+    <text class="title" x="513" y="670">Itinerary request</text><text class="detail" x="513" y="696">city-filtered place search</text>
+    <rect x="398" y="748" width="230" height="92" rx="16" fill="#f2efff" stroke="#bcaeff" stroke-width="2"/>
+    <text class="title" x="513" y="790">Travel question</text><text class="detail" x="513" y="816">semantic city-guide search</text>
+
+    <rect x="704" y="628" width="230" height="92" rx="16" fill="#eff7ff" stroke="#81b7ff" stroke-width="2"/>
+    <text class="title" x="819" y="670">Retrieve places</text><text class="detail" x="819" y="696">nearby, relevant stops</text>
+    <rect x="704" y="748" width="230" height="92" rx="16" fill="#f2efff" stroke="#bcaeff" stroke-width="2"/>
+    <text class="title" x="819" y="790">Retrieve blogs</text><text class="detail" x="819" y="816">destination overview facts</text>
+
+    <rect x="1010" y="657" width="230" height="148" rx="18" fill="#fff9ec" stroke="#efc977" stroke-width="2"/>
+    <text class="title" x="1125" y="710">Grounded context</text><text class="detail" x="1125" y="738">selected travel facts</text><text class="detail" x="1125" y="762">+ the user’s exact request</text>
+
+    <rect x="1316" y="657" width="178" height="148" rx="18" fill="url(#purple)" stroke="#5b4ce8" stroke-width="2"/>
+    <text x="1405" y="712" font-family="Arial" font-weight="700" font-size="21" fill="#fff" text-anchor="middle">Gemini</text><text x="1405" y="740" font-family="Arial" font-size="14" fill="#eeeaff" text-anchor="middle">writes a useful,</text><text x="1405" y="761" font-family="Arial" font-size="14" fill="#eeeaff" text-anchor="middle">grounded reply</text>
+  </g>
+  <path d="M322 703H386V674H388 M322 759H386V794H388" stroke="#6659df" stroke-width="3" fill="none" marker-end="url(#arrowPurple)"/>
+  <path d="M628 674H692 M628 794H692" stroke="#089b91" stroke-width="3" marker-end="url(#arrowTeal)"/>
+  <path d="M934 674H998V715H1000 M934 794H998V747H1000" stroke="#089b91" stroke-width="3" fill="none" marker-end="url(#arrowTeal)"/>
+  <path d="M1240 731H1304" stroke="#6659df" stroke-width="3" marker-end="url(#arrowPurple)"/>
+  <path d="M1078 438V500H980V674H940 M1356 438V514H960V794H940" stroke="#66718e" stroke-width="2" stroke-dasharray="7 6" fill="none" marker-end="url(#arrowTeal)"/>
+  <rect x="92" y="898" width="1408" height="28" rx="14" fill="#edf0fb"/>
+  <circle cx="116" cy="912" r="6" fill="#5b4ce8"/><text class="footer" x="132" y="917">RAG keeps destination-specific claims tied to the project’s local travel knowledge instead of asking the model to invent them.</text>
+</svg>

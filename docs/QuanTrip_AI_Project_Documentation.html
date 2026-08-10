@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuanTrip AI — Complete Project Documentation</title>
+  <style>
+    @page { size: A4; margin: 14mm 13mm 15mm; }
+    :root { --ink:#172033; --muted:#59647b; --violet:#5b4ce8; --blue:#2677d8; --teal:#079b90; --amber:#c97b00; --red:#d64242; --pale:#f4f6fb; --line:#d9dfeb; --dark:#11182c; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); font:10.15pt/1.52 Arial, Helvetica, sans-serif; background:#fff; }
+    h1,h2,h3,h4 { line-height:1.18; color:#18213a; page-break-after:avoid; }
+    h1 { font-size:27pt; margin:0 0 8px; letter-spacing:-.7px; }
+    h2 { font-size:18pt; margin:28px 0 10px; padding-bottom:6px; border-bottom:2px solid #dcdcff; }
+    h3 { font-size:13pt; margin:20px 0 8px; color:#35318b; }
+    h4 { font-size:11pt; margin:15px 0 5px; }
+    p { margin:7px 0; }
+    ul,ol { margin:7px 0 8px 20px; padding:0; }
+    li { margin:3px 0; }
+    a { color:#3c37b2; text-decoration:none; }
+    code { padding:1px 4px; border-radius:4px; background:#eef0f8; color:#2c3371; font:9pt "Courier New", monospace; }
+    pre { margin:9px 0 12px; padding:12px 14px; overflow:hidden; border:1px solid #202948; border-radius:9px; color:#e8efff; background:#12192e; font:8.45pt/1.43 "Courier New", monospace; white-space:pre-wrap; page-break-inside:avoid; }
+    .cover { min-height:267mm; padding:28mm 16mm 20mm; color:#fff; background:radial-gradient(circle at 85% 10%, #51d7ff 0, transparent 23%), radial-gradient(circle at 12% 88%, #8c63ff 0, transparent 27%), linear-gradient(145deg,#0b1230 0%,#201a62 52%,#10173c 100%); page-break-after:always; }
+    .cover h1 { max-width:620px; color:white; font-size:35pt; }
+    .cover .kicker { margin:0 0 13px; color:#a8ebff; font-weight:bold; letter-spacing:1.8px; text-transform:uppercase; }
+    .cover .subtitle { max-width:600px; color:#e9edff; font-size:15pt; line-height:1.5; }
+    .cover .chips { display:flex; flex-wrap:wrap; gap:7px; margin-top:27px; }
+    .chip { padding:6px 10px; border:1px solid rgba(255,255,255,.25); border-radius:999px; color:#eef2ff; background:rgba(255,255,255,.08); font-size:9pt; }
+    .cover .meta { position:relative; top:110mm; padding-top:13px; border-top:1px solid rgba(255,255,255,.25); color:#d3dcff; }
+    .toc { padding:14px 17px; border:1px solid #dadffa; border-radius:12px; background:linear-gradient(120deg,#f7f8ff,#fbfcff); }
+    .toc ol { columns:2; column-gap:35px; margin:0 0 0 22px; }
+    .toc li { break-inside:avoid; }
+    .lead { color:#38425c; font-size:11pt; }
+    .callout { margin:12px 0; padding:11px 13px; border-left:4px solid var(--violet); border-radius:0 8px 8px 0; background:#f4f2ff; }
+    .callout.warn { border-color:var(--amber); background:#fff9ec; }
+    .callout.danger { border-color:var(--red); background:#fff2f2; }
+    .callout.success { border-color:var(--teal); background:#effcf9; }
+    .tag { display:inline-block; padding:2px 7px; border-radius:999px; color:#fff; background:var(--violet); font-size:8.2pt; font-weight:bold; }
+    .tag.blue { background:var(--blue); }.tag.teal{background:var(--teal)}.tag.amber{background:var(--amber)}.tag.red{background:var(--red)}
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; }
+    .grid.three { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .card { padding:12px; border:1px solid var(--line); border-radius:10px; background:#fff; break-inside:avoid; }
+    .card h4 { margin-top:0; }
+    .card p { color:#4d5870; }
+    .architecture { width:100%; margin:12px 0 3px; border:1px solid #182a54; border-radius:10px; box-shadow:0 8px 22px rgba(16,27,61,.12); }
+    figcaption { color:var(--muted); font-size:8.5pt; text-align:center; }
+    table { width:100%; margin:9px 0 14px; border-collapse:collapse; font-size:9.05pt; page-break-inside:avoid; }
+    th { color:#fff; background:#312d80; text-align:left; }
+    th,td { padding:7px 8px; border:1px solid var(--line); vertical-align:top; }
+    tr:nth-child(even) td { background:#fafbff; }
+    .small { color:var(--muted); font-size:8.6pt; }
+    .page-break { break-before:page; page-break-before:always; }
+    .no-break { break-inside:avoid; page-break-inside:avoid; }
+    .flow { display:flex; align-items:stretch; justify-content:space-between; gap:5px; margin:13px 0; page-break-inside:avoid; }
+    .flow .node { position:relative; flex:1; min-width:0; padding:8px 6px; border:1px solid #cbd3ed; border-radius:8px; text-align:center; background:#f8f9ff; font-size:8.4pt; font-weight:bold; }
+    .flow .node:after { position:absolute; top:50%; right:-7px; z-index:2; color:#6672bd; content:"➜"; font-size:15pt; transform:translateY(-53%); }
+    .flow .node:last-child:after { display:none; }
+    .flow .blue-node { border-color:#a7ceff; background:#eff7ff; color:#1e64b1; }.flow .violet-node{border-color:#c8bcff;background:#f4f1ff;color:#4732ad}.flow .teal-node{border-color:#9ce0d9;background:#effcf9;color:#087a70}.flow .amber-node{border-color:#f0cc8a;background:#fff9ec;color:#9b6100}.flow .red-node{border-color:#f1aaaa;background:#fff2f2;color:#b52828}
+    .diagram { width:100%; margin:12px 0; padding:10px; border:1px solid var(--line); border-radius:10px; background:#fbfcff; page-break-inside:avoid; }
+    .diagram svg { display:block; width:100%; height:auto; }
+    .file-table td:first-child { width:29%; color:#2e2b7e; font-family:"Courier New",monospace; font-weight:bold; }
+    .faq { margin:8px 0 18px; padding:0; list-style:none; counter-reset:faq; }
+    .faq li { position:relative; margin:8px 0; padding:9px 11px 9px 39px; border:1px solid var(--line); border-radius:9px; background:#fff; break-inside:avoid; counter-increment:faq; }
+    .faq li:before { position:absolute; top:10px; left:10px; display:grid; width:21px; height:21px; place-items:center; border-radius:50%; color:white; background:var(--violet); content:counter(faq); font-size:8pt; font-weight:bold; }
+    .question { display:block; margin-bottom:3px; color:#25205e; font-weight:bold; }
+    .answer { color:#4a556d; }
+    .path { color:#1b725f; font-family:"Courier New",monospace; font-size:8.6pt; }
+    .two-col { columns:2; column-gap:28px; }
+    .two-col > * { break-inside:avoid; }
+    .rule { height:1px; margin:18px 0; border:0; background:var(--line); }
+    .footer-note { margin-top:20px; padding:10px; border-radius:8px; color:#5b6680; background:#f5f7fb; font-size:8.5pt; }
+    @media print { .cover { min-height:267mm; } a { color:inherit; } }
+  </style>
+</head>
+<body>
+  <section class="cover">
+    <p class="kicker">Technical Reference &amp; Learning Guide</p>
+    <h1>QuanTrip AI<br>Complete Project Documentation</h1>
+    <p class="subtitle">A from-scratch guide to the FastAPI, LangGraph, RAG, Chroma, Gemini, and browser layers that make the travel assistant work.</p>
+    <div class="chips"><span class="chip">Architecture</span><span class="chip">Code walkthrough</span><span class="chip">Data &amp; RAG</span><span class="chip">API &amp; UI</span><span class="chip">FAQ &amp; viva prep</span><span class="chip">Operations</span></div>
+    <div class="meta"><strong>Scope:</strong> repository implementation snapshot<br><strong>Audience:</strong> beginners, developers, reviewers, and subject-matter evaluators<br><strong>How to read:</strong> start with the flow diagrams, then use the file guide and FAQ as a reference.</div>
+  </section>
+
+  <main>
+    <h2 id="contents">Contents</h2>
+    <nav class="toc">
+      <ol>
+        <li><a href="#purpose">Purpose and capability overview</a></li>
+        <li><a href="#quickstart">Run the project</a></li>
+        <li><a href="#architecture">System architecture</a></li>
+        <li><a href="#startup">Startup and dependency wiring</a></li>
+        <li><a href="#request">Browser-to-response request flow</a></li>
+        <li><a href="#graph">LangGraph conversation orchestration</a></li>
+        <li><a href="#state">Conversation state and multi-turn stages</a></li>
+        <li><a href="#rag">Data and RAG pipeline</a></li>
+        <li><a href="#features">The four travel capabilities</a></li>
+        <li><a href="#api">HTTP API and browser contract</a></li>
+        <li><a href="#files">File-by-file code guide</a></li>
+        <li><a href="#frontend">Frontend behavior and styling</a></li>
+        <li><a href="#security">Guardrails, reliability, and limitations</a></li>
+        <li><a href="#testing">Testing, debugging, and operations</a></li>
+        <li><a href="#faq-beginner">Beginner questions and answers</a></li>
+        <li><a href="#faq-sme">SME / viva questions and answers</a></li>
+        <li><a href="#appendix">Appendix: data, commands, and glossary</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="purpose">1. What QuanTrip AI is</h2>
+    <p class="lead"><strong>QuanTrip AI</strong> is a single-process India travel-assistant web application. A person opens a browser chat interface and can ask for a destination recommendation, a multi-day itinerary, a budget estimate, or a travel answer. The application combines deterministic Python logic with retrieval-augmented generation (RAG): the model is given curated local place/blog data instead of being asked to improvise travel facts.</p>
+    <div class="grid three">
+      <div class="card"><h4>📍 Recommend</h4><p>Extract a travel style and region, score the indexed destinations, and offer three supported city choices.</p></div>
+      <div class="card"><h4>🗺️ Itinerary</h4><p>Collect destination, duration, travelers, and budget; retrieve city-filtered places; ask Gemini for a structured plan.</p></div>
+      <div class="card"><h4>💰 Budget</h4><p>Use transparent rate-based arithmetic for hotel, food, local travel, activities, and miscellaneous cost.</p></div>
+      <div class="card"><h4>💬 Travel Q&amp;A</h4><p>Retrieve the most relevant city blogs and produce a concise grounded answer.</p></div>
+      <div class="card"><h4>🛡️ Guardrails</h4><p>Check empty/long messages, injection patterns, and unsafe harmful requests before any routing or model call.</p></div>
+      <div class="card"><h4>🧠 State-aware</h4><p>Remember selected slots per session ID so follow-up inputs are interpreted in the current trip flow.</p></div>
+    </div>
+    <div class="callout success"><strong>Key design idea.</strong> LangGraph does not run a permanent loop inside one request. Each <code>POST /chat</code> runs one graph pass. The apparent conversation loop happens because FastAPI saves the returned <code>ChatState</code> under the browser’s <code>session_id</code> and supplies it on the next request.</div>
+
+    <h2 id="quickstart">2. Run the project locally</h2>
+    <ol>
+      <li>Create and activate a Python virtual environment if one is not already available.</li>
+      <li>Install dependencies from <code>requirements.txt</code>.</li>
+      <li>Create <code>.env</code> and set <code>GEMINI_API_KEY</code>. Never commit the key.</li>
+      <li>Start the server from the repository root.</li>
+      <li>Open <code>http://127.0.0.1:8000/</code>, then choose <em>Start Chat</em>.</li>
+    </ol>
+    <pre># Example local setup
+python3 -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+
+# .env contains only a secret assignment, for example:
+GEMINI_API_KEY=your_key_here
+
+# Run from the repository root
+uvicorn app:app --reload</pre>
+    <div class="callout warn"><strong>First run versus later runs.</strong> On first startup, the app embeds the JSONL documents and creates two persistent Chroma collections under <code>rag/chroma_db/</code>. Later startup checks whether that directory exists and loads it. If source data changes, rebuild the Chroma store deliberately; the current code does not compare source freshness automatically.</div>
+
+    <h2 id="architecture">3. Complete system architecture</h2>
+    <p>The image below is the detailed component map for this repository. Read left-to-right for a request and bottom-to-top for data preparation.</p>
+    <figure class="no-break"><img class="architecture" src="quantrip-system-architecture.png" alt="QuanTrip AI system architecture"><figcaption>Figure 1 — browser/UI, FastAPI, LangGraph, capability services, RAG data path, and external AI services.</figcaption></figure>
+    <div class="grid">
+      <div class="callout"><strong>Client/UI boundary.</strong> The browser renders static HTML/CSS and sends JSON through <code>fetch</code>. It does not connect directly to Gemini, Hugging Face, or Chroma.</div>
+      <div class="callout"><strong>Server boundary.</strong> FastAPI owns configuration, data initialization, in-memory session state, routing, and calls to all AI/RAG services.</div>
+    </div>
+
+    <h2 id="startup">4. Startup and dependency wiring</h2>
+    <p><span class="tag violet">Entry point</span> <code>app.py</code> constructs the long-lived objects once, during FastAPI startup. The request handlers do not recreate embeddings, vector stores, or the graph for every message.</p>
+    <div class="flow">
+      <div class="node violet-node"><code>.env</code><br>GEMINI_API_KEY</div>
+      <div class="node violet-node">FastAPI<br><code>setup()</code></div>
+      <div class="node amber-node">Load JSONL<br>documents</div>
+      <div class="node amber-node">Build / load<br>Chroma</div>
+      <div class="node teal-node">Create AI<br>services</div>
+      <div class="node violet-node">Register tools<br>compile ChatBrain</div>
+    </div>
+    <h3>4.1 What happens at startup</h3>
+    <table>
+      <thead><tr><th>Step</th><th>Object(s)</th><th>Why it exists</th></tr></thead>
+      <tbody>
+        <tr><td>1. Configuration</td><td><code>load_dotenv()</code>, <code>GEMINI_API_KEY</code>, model/path constants</td><td>Reads configuration before model creation. The app stops immediately if the Gemini key is missing, rather than failing only after a user waits for a response.</td></tr>
+        <tr><td>2. Embeddings</td><td><code>HuggingFaceEmbeddings("sentence-transformers/all-MiniLM-L6-v2")</code></td><td>Converts text into vectors so semantic similarity search can work locally.</td></tr>
+        <tr><td>3. Ingestion</td><td><code>DocumentLoader(data)</code></td><td>Reads every JSONL file and splits records into place documents and blog documents.</td></tr>
+        <tr><td>4. Vector storage</td><td><code>Vectorizer(rag/chroma_db)</code></td><td>Creates or loads separate <code>places</code> and <code>blogs</code> Chroma collections.</td></tr>
+        <tr><td>5. Domain services</td><td><code>CityIndex</code>, <code>Recommender</code>, <code>QA</code>, <code>BudgetEstimator</code>, <code>Generator</code></td><td>Creates focused services instead of putting all behavior in API handlers.</td></tr>
+        <tr><td>6. Tool registry</td><td><code>init_tools(...)</code> → <code>SERVICES</code></td><td>Lets LangChain-decorated functions access shared dependencies without rebuilding them.</td></tr>
+        <tr><td>7. Orchestrator</td><td><code>ChatBrain(...)</code></td><td>Compiles the LangGraph once and keeps it in global <code>BRAIN</code>.</td></tr>
+      </tbody>
+    </table>
+    <pre># app.py — the essential startup sequence
+embedding = HuggingFaceEmbeddings(model_name=EMBEDDING_MODEL)
+vectorizer = Vectorizer(CHROMA_DIR, embedding)
+place_docs, blog_docs = DocumentLoader(DATA_FOLDER).load_documents()
+
+if vectorizer.exists():
+    places_db, blogs_db = vectorizer.load_vector_store()
+else:
+    places_db, blogs_db = vectorizer.build_vector(place_docs, blog_docs)
+
+generator = Generator(GEMINI_MODEL, GEMINI_API_KEY)
+city_index = CityIndex(place_docs, blog_docs)
+qa = QA(vectorizer.blog_retriever(blogs_db, k=3), generator)
+init_tools(recommender, city_index, generator, budget, qa, vectorizer, places_db)
+BRAIN = ChatBrain(recommender, city_index, generator)</pre>
+    <p><strong>Important consequence:</strong> these objects are process-global. They are efficient for one process, but a deployment with multiple workers will have separate in-memory <code>SESSIONS</code> dictionaries unless state is moved to shared storage.</p>
+
+    <h2 id="request">5. Browser-to-response request flow</h2>
+    <p>A normal chat turn is a plain HTTP request—not a WebSocket, server-sent-event, or autonomous background agent run.</p>
+    <div class="diagram">
+      <svg viewBox="0 0 980 265" role="img" aria-label="Request lifecycle sequence diagram">
+        <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#5b4ce8"/></marker></defs>
+        <g font-family="Arial" font-size="14" fill="#172033" text-anchor="middle">
+          <rect x="20" y="24" width="150" height="42" rx="8" fill="#eff7ff" stroke="#2677d8"/><text x="95" y="50">Browser chat UI</text>
+          <rect x="225" y="24" width="150" height="42" rx="8" fill="#f4f1ff" stroke="#5b4ce8"/><text x="300" y="50">FastAPI /chat</text>
+          <rect x="430" y="24" width="150" height="42" rx="8" fill="#f4f1ff" stroke="#5b4ce8"/><text x="505" y="50">SESSIONS state</text>
+          <rect x="635" y="24" width="150" height="42" rx="8" fill="#f4f1ff" stroke="#5b4ce8"/><text x="710" y="50">ChatBrain</text>
+          <rect x="840" y="24" width="120" height="42" rx="8" fill="#effcf9" stroke="#079b90"/><text x="900" y="50">Service / RAG</text>
+          <path d="M95 66V238 M300 66V238 M505 66V238 M710 66V238 M900 66V238" stroke="#cfd6e8" stroke-dasharray="5 5"/>
+          <path d="M95 91H292" stroke="#5b4ce8" stroke-width="2" marker-end="url(#arrow)"/><text x="195" y="86" font-size="12">POST /chat: session_id, message</text>
+          <path d="M300 121H497" stroke="#5b4ce8" stroke-width="2" marker-end="url(#arrow)"/><text x="400" y="116" font-size="12">get existing state / {}</text>
+          <path d="M505 151H702" stroke="#5b4ce8" stroke-width="2" marker-end="url(#arrow)"/><text x="604" y="146" font-size="12">state with user_message</text>
+          <path d="M710 181H892" stroke="#079b90" stroke-width="2" marker-end="url(#arrow)"/><text x="801" y="176" font-size="12">one selected capability</text>
+          <path d="M900 211H718" stroke="#079b90" stroke-width="2" marker-end="url(#arrow)"/><text x="809" y="206" font-size="12">plain-text result</text>
+          <path d="M710 233H513" stroke="#5b4ce8" stroke-width="2" marker-end="url(#arrow)"/><text x="610" y="228" font-size="12">updated ChatState</text>
+          <path d="M505 254H103" stroke="#2677d8" stroke-width="2" marker-end="url(#arrow)"/><text x="304" y="249" font-size="12">JSON { reply } → client formats and visually streams it</text>
+        </g>
+      </svg>
+    </div>
+    <h3>5.1 The <code>POST /chat</code> contract</h3>
+    <pre># Request body (Pydantic ChatRequest)
+{
+  "session_id": "sess-random-timestamp",
+  "message": "Plan Goa for 3 nights with 2 travelers, low budget",
+  "intent": ""  // optional; only used when no active stage exists
+}
+
+# Response body
+{ "reply": "...plain text from bot_response..." }</pre>
+    <ul>
+      <li>The browser creates a temporary session identifier in JavaScript. It is not a login credential.</li>
+      <li>The server gets <code>SESSIONS[session_id]</code>, adds <code>user_message</code>, invokes <code>BRAIN.handle(state)</code>, then stores the resulting state again.</li>
+      <li>The UI HTML-escapes the returned text before applying its small Markdown-like formatter. That prevents a reply from becoming executable browser HTML.</li>
+      <li><code>POST /reset</code> removes just that session dictionary entry; new-chat then reloads the browser page.</li>
+    </ul>
+
+    <h2 id="graph">6. LangGraph conversation orchestration</h2>
+    <p><code>agent/graph.py</code> is the decision-making center. Its graph topology is intentionally simple and predictable: every request goes through safety checks, then one supervisor decision, then exactly one feature node, then ends.</p>
+    <div class="diagram">
+      <svg viewBox="0 0 990 380" role="img" aria-label="LangGraph node flow">
+        <defs><marker id="garr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#5b4ce8"/></marker></defs>
+        <g font-family="Arial" text-anchor="middle" fill="#172033">
+          <rect x="426" y="16" width="140" height="38" rx="19" fill="#e9e5ff" stroke="#5b4ce8" stroke-width="2"/><text x="496" y="41" font-size="16">START</text>
+          <path d="M496 54V86" stroke="#5b4ce8" stroke-width="2" marker-end="url(#garr)"/>
+          <rect x="372" y="90" width="248" height="66" rx="10" fill="#fff2f2" stroke="#d64242" stroke-width="2"/><text x="496" y="117" font-size="17">Guardrail node</text><text x="496" y="139" font-size="12">input validation + unsafe-content check</text>
+          <path d="M496 156V190" stroke="#5b4ce8" stroke-width="2" marker-end="url(#garr)"/>
+          <rect x="372" y="194" width="248" height="56" rx="10" fill="#f4f1ff" stroke="#5b4ce8" stroke-width="2"/><text x="496" y="218" font-size="17">Supervisor node</text><text x="496" y="238" font-size="12">stage → keyword → Gemini fallback</text>
+          <path d="M405 250L130 298 M450 250L325 298 M496 250V298 M542 250L670 298 M587 250L865 298" stroke="#5b4ce8" stroke-width="2" marker-end="url(#garr)"/>
+          <g font-size="14"><rect x="62" y="302" width="136" height="46" rx="8" fill="#effcf9" stroke="#079b90"/><text x="130" y="330">Recommend</text><rect x="257" y="302" width="136" height="46" rx="8" fill="#effcf9" stroke="#079b90"/><text x="325" y="330">Itinerary</text><rect x="428" y="302" width="136" height="46" rx="8" fill="#fff9ec" stroke="#c97b00"/><text x="496" y="330">Budget</text><rect x="602" y="302" width="136" height="46" rx="8" fill="#effcf9" stroke="#079b90"/><text x="670" y="330">Q&amp;A</text><rect x="797" y="302" width="136" height="46" rx="8" fill="#f5f7fb" stroke="#8b95a8"/><text x="865" y="330">Off-topic</text></g>
+          <text x="496" y="374" font-size="12" fill="#59647b">Every capability node returns to END. A later browser request resumes through saved ChatState.</text>
+        </g>
+      </svg>
+    </div>
+    <h3>6.1 Routing order matters</h3>
+    <ol>
+      <li><strong>Active-flow answer:</strong> If a user is in a slot-filling stage, a plausible answer remains in that flow. A clear “yes” after an itinerary goes straight to budget.</li>
+      <li><strong>Explicit intent:</strong> An optional API intent is honored only if there is no active stage.</li>
+      <li><strong>Simple shortcuts:</strong> Greetings and generic “I have a question” messages avoid accidental misclassification.</li>
+      <li><strong>Keyword route:</strong> Deterministic matching handles common phrases. Itinerary language is intentionally checked before budget language because a trip-plan request may mention cost.</li>
+      <li><strong>Gemini fallback:</strong> If deterministic matching has no answer, a constrained model prompt returns one label: <code>recommend</code>, <code>itinerary</code>, <code>budget</code>, <code>qa</code>, or <code>offtopic</code>.</li>
+    </ol>
+    <pre># graph.py — graph construction
+g.add_edge(START, "guardrail")
+g.add_conditional_edges("guardrail", self.after_guardrail,
+                        {"end": END, "supervisor": "supervisor"})
+g.add_conditional_edges("supervisor", lambda s: s["route"],
+                        {t: t for t in ROUTE_TARGETS})
+for t in ROUTE_TARGETS:
+    g.add_edge(t, END)</pre>
+
+    <h2 id="state">7. Conversation state and multi-turn stages</h2>
+    <p><code>ChatState</code> is a <code>TypedDict</code>, which means it describes the expected keys in one session-state dictionary. It is not a database model and it does not retain the full transcript.</p>
+    <table>
+      <thead><tr><th>State field</th><th>Meaning</th><th>Where it is used</th></tr></thead>
+      <tbody>
+        <tr><td><code>user_message</code>, <code>bot_response</code></td><td>Current inbound user text and final outbound plain text.</td><td>FastAPI request handler and every graph node.</td></tr>
+        <tr><td><code>intent</code>, <code>route</code>, <code>blocked</code></td><td>Requested/selected capability and safety result.</td><td>Supervisor and guardrail conditional edges.</td></tr>
+        <tr><td><code>stage</code></td><td>The current slot-filling sub-step.</td><td>Keeps “3”, “yes”, or a city name meaningful on a later HTTP request.</td></tr>
+        <tr><td><code>categories</code>, <code>region</code>, <code>recommended_cities</code></td><td>Recommendation preferences and the presented choices.</td><td>Recommendation flow and explicit city-choice enforcement.</td></tr>
+        <tr><td><code>city</code>, <code>last_city</code></td><td>Current trip destination and last referenced city for Q&amp;A pronouns.</td><td>Itinerary, budget, and follow-up Q&amp;A.</td></tr>
+        <tr><td><code>nights</code>, <code>days</code>, <code>travelers</code>, <code>budget_level</code></td><td>Trip slots. <code>nights + 1 = calendar days</code> when nights were supplied.</td><td>Itinerary and budget validation/tool calls.</td></tr>
+      </tbody>
+    </table>
+    <div class="grid">
+      <div class="card"><h4>Recommendation stage path</h4><p><code>rec_await_categories</code> → generate three choices → <code>rec_await_city_choice</code> → selected city starts itinerary detail collection.</p></div>
+      <div class="card"><h4>Itinerary stage path</h4><p><code>itin_await_city</code> → <code>itin_await_details</code> → generate plan → <code>bud_offer</code> → yes/no decision.</p></div>
+      <div class="card"><h4>Standalone budget path</h4><p><code>bud_await</code> keeps asking for city/duration/travelers/budget until all slots are valid, then calls math.</p></div>
+      <div class="card"><h4>State reset rule</h4><p>A new task or a city change clears prior duration/traveler/budget slots. This prevents Goa’s details being reused for Ooty.</p></div>
+    </div>
+
+    <h2 id="rag">8. Data and RAG pipeline</h2>
+    <p><span class="tag amber">RAG</span> Retrieval-augmented generation means the model receives relevant, project-owned facts immediately before it writes an itinerary or answer. The model is not treated as the only source of truth for destination-specific details.</p>
+    <div class="diagram">
+      <svg viewBox="0 0 990 240" role="img" aria-label="Data ingestion and RAG retrieval flow">
+        <defs><marker id="rarr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#c97b00"/></marker></defs>
+        <g font-family="Arial" text-anchor="middle" fill="#172033">
+          <rect x="20" y="83" width="125" height="70" rx="9" fill="#fff9ec" stroke="#c97b00" stroke-width="2"/><text x="82" y="110" font-size="15">29 JSONL files</text><text x="82" y="132" font-size="11">1,198 raw records</text>
+          <rect x="185" y="83" width="135" height="70" rx="9" fill="#fff9ec" stroke="#c97b00" stroke-width="2"/><text x="252" y="110" font-size="15">DocumentLoader</text><text x="252" y="132" font-size="11">PLACE / BLOG split</text>
+          <rect x="360" y="83" width="150" height="70" rx="9" fill="#fff9ec" stroke="#c97b00" stroke-width="2"/><text x="435" y="108" font-size="14">Hugging Face embeddings</text><text x="435" y="130" font-size="11">all-MiniLM-L6-v2</text>
+          <rect x="550" y="83" width="135" height="70" rx="9" fill="#fff9ec" stroke="#c97b00" stroke-width="2"/><text x="618" y="110" font-size="15">Chroma store</text><text x="618" y="132" font-size="11">rag/chroma_db</text>
+          <rect x="735" y="32" width="125" height="58" rx="9" fill="#fff9ec" stroke="#c97b00" stroke-width="2"/><text x="797" y="57" font-size="14">places collection</text><text x="797" y="77" font-size="11">city-filtered k=6</text>
+          <rect x="735" y="147" width="125" height="58" rx="9" fill="#fff9ec" stroke="#c97b00" stroke-width="2"/><text x="797" y="172" font-size="14">blogs collection</text><text x="797" y="192" font-size="11">semantic k=3</text>
+          <rect x="895" y="32" width="75" height="58" rx="9" fill="#effcf9" stroke="#079b90" stroke-width="2"/><text x="932" y="57" font-size="13">Itinerary</text><text x="932" y="77" font-size="11">RAG</text>
+          <rect x="895" y="147" width="75" height="58" rx="9" fill="#effcf9" stroke="#079b90" stroke-width="2"/><text x="932" y="172" font-size="13">Q&amp;A</text><text x="932" y="192" font-size="11">RAG</text>
+          <path d="M145 118H177 M320 118H352 M510 118H542 M685 118L725 61 M685 118L725 176 M860 61H887 M860 176H887" stroke="#c97b00" stroke-width="2" marker-end="url(#rarr)"/>
+          <path d="M252 153V214H528" stroke="#5b4ce8" stroke-width="2" stroke-dasharray="5 4"/><text x="391" y="232" font-size="11" fill="#4a3ea5">place + blog documents also build CityIndex</text>
+        </g>
+      </svg>
+    </div>
+    <h3>8.1 Raw corpus versus application documents</h3>
+    <table>
+      <thead><tr><th>Layer</th><th>What it contains</th><th>Why the separation is useful</th></tr></thead>
+      <tbody>
+        <tr><td>Raw JSONL corpus</td><td>29 files, 1,198 records: 1,169 place records and 29 city-blog records. Raw place records contain many operational fields.</td><td>JSONL is easy to curate/add to per destination and works well for line-by-line streaming ingestion.</td></tr>
+        <tr><td>Place <code>Document</code></td><td>Page content: place, city, area, best time, ideal months, description. Metadata: city, place, region, categories, nearby places, local food, best time, months, area, popularity.</td><td>Gives semantic retrieval both readable text and structured metadata filters.</td></tr>
+        <tr><td>Blog <code>Document</code></td><td>City blog text plus metadata <code>{type: "blog", city: ...}</code>.</td><td>Supports broad city-level question answering, distinct from selecting individual itinerary stops.</td></tr>
+        <tr><td><code>CityIndex</code></td><td>Per-city category counts, region, popularity, and blog lookup.</td><td>Recommendation ranking becomes deterministic Python logic instead of a model guessing which city fits a category.</td></tr>
+      </tbody>
+    </table>
+    <pre># loader.py — one raw record becomes a place Document
+text = (
+    f"Place: {r.get('place')}\n"
+    f"City: {r.get('city')}\n"
+    f"Area: {r.get('area', '')}\n"
+    f"Best time to visit: {r.get('best_time', '')}\n"
+    f"Ideal months: {', '.join(r.get('ideal_visit_months') or [])}\n"
+    f"About: {r.get('description', '')}"
+)
+metadata = {
+    "city": r.get("city"), "place": r.get("place"),
+    "categories": ",".join(r.get("categories") or []),
+    "nearby_places": ",".join(r.get("nearby_places") or []),
+    "local_food": ",".join(r.get("local_food_specialties") or []),
+    "best_time": r.get("best_time", ""),
+}</pre>
+    <div class="callout"><strong>Why two Chroma collections?</strong> The itinerary needs individual places in the chosen city, so it retrieves from <code>places</code> with a <code>{"city": city}</code> metadata filter and <code>k=6</code>. Q&amp;A needs city overview text, so it retrieves the three semantically closest blog documents from <code>blogs</code>, with no city filter.</div>
+    <div class="callout warn"><strong>Data scope nuance.</strong> There are 29 input JSONL files and 29 blog records, but the current end-to-end supported-city list is smaller because a city must have both an exact matching place-doc city label and a blog. For example, the Andaman blog name does not exactly match its place-city labels. The graph deliberately only offers cities with both data types.</div>
+    <h3>8.2 Raw place schema: what is preserved and what is not</h3>
+    <div class="grid">
+      <div class="card"><h4>Directly represented in RAG context</h4><p><code>place</code>, <code>city</code>, <code>area</code>, <code>region_in_india</code>, <code>categories</code>, <code>nearby_places</code>, <code>local_food_specialties</code>, <code>best_time</code>, <code>ideal_visit_months</code>, <code>recommended_stay_min</code>, and <code>description</code>.</p></div>
+      <div class="card"><h4>Present in raw files but not presently carried into place context</h4><p>Fees, opening/closed hours, accessibility, family suitability, station/airport distances, direct flights, coordinates, restaurants, shopping, and detailed tags. Those fields are available for future features, but the current loader does not expose all of them to prompts.</p></div>
+    </div>
+
+    <h2 id="features">9. The four capability flows</h2>
+    <h3>9.1 Destination recommendation</h3>
+    <div class="flow"><div class="node violet-node">User: “beach trip in west India”</div><div class="node teal-node">Gemini extracts categories + region JSON</div><div class="node violet-node">Alias legacy category labels</div><div class="node amber-node">CityIndex score + region filter</div><div class="node teal-node">Top 3 supported cities</div><div class="node violet-node">Await explicit city choice</div></div>
+    <p>The LLM’s job here is narrow: extract a category list and optional region. The ranking is deterministic. The recommender sums how many place records in each city match the requested categories, uses popularity as a tie breaker, filters region only if the user supplied it, and removes zero-score cities if any genuine matches exist.</p>
+    <pre># recommender.py — core ranking idea
+score = sum(counts.get(category, 0) for category in categories)
+scored.append((score, info["popularity"], city))
+matches = [row for row in scored if row[0] &gt; 0]
+if matches:
+    scored = matches
+scored.sort(key=lambda row: (row[0], row[1]), reverse=True)</pre>
+    <p>Recognized UI-level categories are <code>religious</code>, <code>mountain</code>, <code>beaches</code>, <code>heritage</code>, <code>adventure</code>, <code>rivers</code>, and <code>party</code>. The graph maps some of these to legacy source labels such as <code>adventure/trekking</code>, <code>party/pubs</code>, and <code>culture</code> before scoring.</p>
+
+    <h3>9.2 Itinerary generation</h3>
+    <div class="flow"><div class="node violet-node">Identify city</div><div class="node violet-node">Collect nights, travelers, budget</div><div class="node amber-node">Places retrieval, city filter k=6</div><div class="node teal-node">Gemini writes plan</div><div class="node red-node">Add verification disclaimer</div><div class="node violet-node">Offer budget</div></div>
+    <ol>
+      <li>Try a known supported-city match. If none is found and no city is saved, use a constrained Gemini place extractor; an unknown named destination gets a friendly unsupported-city response.</li>
+      <li>Collect missing slots. A response of <code>3 nights</code> maps to <code>days = 4</code> for the daily itinerary and budget math. Bare number replies are interpreted as nights when duration is missing.</li>
+      <li>Validate: 1–30 nights (therefore at most 31 calendar days) and 1–50 travelers. Conflicting duration statements such as “3 nights and 2 days” trigger clarification.</li>
+      <li>The <code>plan_itinerary</code> LangChain tool retrieves up to six place documents for that city, formats them, gets a city-blog opening, builds the itinerary prompt, and calls Gemini.</li>
+      <li>The graph appends a standard “verify timings, opening hours and prices” disclaimer and moves to <code>bud_offer</code>.</li>
+    </ol>
+    <pre># tools.py — itinerary RAG sequence
+base_retriever = vectorizer.place_retriever(places_db, city, k=6)
+rag_context = Retriever(base_retriever).search_documents(question)
+city_intro = city_index.blog(city)
+prompt = generator.build_prompt(question, rag_context, city_intro)
+return generator.generate(prompt)</pre>
+    <p>The current restored generator prompt asks for a warm city intro, exact number of day headers, 3–4 friendly bullets per day, bolded places, nearby activities, local food, a highlight, and a tip. It does <strong>not</strong> force a separate “Time to visit” line in the final itinerary; best-time data remains available in retrieved context.</p>
+
+    <h3>9.3 Budget estimation</h3>
+    <div class="flow"><div class="node violet-node">City + duration + travelers + tier</div><div class="node amber-node">Normalize low / medium / high</div><div class="node teal-node">Rate × city factor × travelers</div><div class="node violet-node">10% miscellaneous + ±10% range</div><div class="node violet-node">Formatted INR estimate</div></div>
+    <p>This flow is deliberately <strong>not</strong> an LLM estimate. It is transparent Python arithmetic. The model is never asked to invent a cost. Budget aliases include <code>cheap/economy → low</code>, <code>moderate/mid → medium</code>, and <code>luxury/premium → high</code>.</p>
+    <pre># budget.py — key formula
+nights = max(0, days - 1)
+hotel      = hotel_rate      * city_factor * travelers * nights
+travel     = travel_rate     * city_factor * travelers * days
+food       = food_rate       * travelers * days
+activities = activity_rate   * travelers * days
+subtotal = hotel + travel + food + activities
+total = subtotal + subtotal * 0.10</pre>
+    <p>Only Manali, Shimla, Goa, Mumbai, and Amritsar have explicit city multipliers; unlisted cities use <code>1.0</code>. The displayed range is 90%–110% of the computed total. Flights are explicitly excluded.</p>
+
+    <h3>9.4 Travel Q&amp;A</h3>
+    <div class="flow"><div class="node violet-node">Question or follow-up pronoun</div><div class="node violet-node">Resolve current / last city</div><div class="node amber-node">Top 3 blog retrieval</div><div class="node teal-node">Gemini grounded answer</div><div class="node violet-node">Concise response</div></div>
+    <p>If a user names a supported city, that city becomes <code>last_city</code>. Later questions containing words such as “there,” “it,” or “that place” are expanded with the saved city in the question sent to the Q&amp;A service. The service retrieves blog documents, assembles a city-info context, and prompts Gemini to answer only the direct question. If retrieval is empty, it asks for cautious general travel guidance instead of invented destination facts.</p>
+
+    <h2 id="api">10. HTTP API and browser contract</h2>
+    <table>
+      <thead><tr><th>Method and route</th><th>Implementation</th><th>Request / response behavior</th></tr></thead>
+      <tbody>
+        <tr><td><code>GET /</code></td><td><code>home()</code> in <code>app.py</code></td><td>Returns <code>frontend/templates/index.html</code> with <code>FileResponse</code>. This page is static marketing/explanation content.</td></tr>
+        <tr><td><code>GET /chatbot</code></td><td><code>chatbot_page()</code></td><td>Returns <code>frontend/templates/chat.html</code>. Its inline JavaScript owns the interactive chat UI.</td></tr>
+        <tr><td><code>POST /chat</code></td><td><code>chat(req: ChatRequest)</code></td><td>Restores/creates session state, adds the message, runs the graph once, saves state, and returns <code>{"reply": "..."}</code>.</td></tr>
+        <tr><td><code>POST /reset</code></td><td><code>reset(req)</code></td><td>Deletes the state dictionary for the provided session ID and returns <code>{"reply": "New chat started."}</code>.</td></tr>
+        <tr><td><code>GET /favicon.ico</code></td><td><code>favicon()</code></td><td>Returns the favicon if it exists; otherwise sends HTTP 204.</td></tr>
+        <tr><td><code>/static/*</code></td><td><code>StaticFiles</code> mount</td><td>Serves the shared stylesheet and icon assets. The mount is deliberately registered last so it cannot shadow explicit API/page routes.</td></tr>
+      </tbody>
+    </table>
+    <pre># app.py — concise request handler
+@app.post("/chat")
+def chat(req: ChatRequest):
+    state = SESSIONS.get(req.session_id, {})
+    state["user_message"] = req.message
+    if req.intent and not state.get("stage"):
+        state["intent"] = req.intent
+    state = BRAIN.handle(state)
+    SESSIONS[req.session_id] = state
+    return {"reply": state.get("bot_response", "Sorry, I didn't get that.")}</pre>
+    <div class="callout danger"><strong>Authentication note.</strong> There is no authentication, persistent user database, cookies, account model, or rate limiter in this project. The session ID is a convenience key for in-memory state, not a security boundary. Do not expose this unchanged to the public internet without adding access controls, abuse protection, and durable session storage.</div>
+
+    <h2 id="files">11. File-by-file code guide</h2>
+    <p>The source is intentionally small and layered. The table is an index; the following subsections explain what each file does and why it is kept separate.</p>
+    <table class="file-table">
+      <thead><tr><th>File / path</th><th>Responsibility</th><th>Key connections</th></tr></thead>
+      <tbody>
+        <tr><td>app.py</td><td>FastAPI composition root, startup wiring, HTTP routes, in-memory sessions.</td><td>Imports every backend service and exposes browser endpoints.</td></tr>
+        <tr><td>agent/graph.py</td><td>LangGraph <code>ChatBrain</code>, state, routing, slot collection, feature-flow control.</td><td>Invokes tools and uses recommender/city index/generator.</td></tr>
+        <tr><td>agent/guardrails.py</td><td>Input validation, safety checks, output disclaimer.</td><td>Runs first through graph’s guardrail node.</td></tr>
+        <tr><td>agent/tools.py</td><td>LangChain tool wrappers and process-global <code>SERVICES</code> dependency registry.</td><td>Bridges graph capability calls to services/RAG.</td></tr>
+        <tr><td>agent/recommender.py</td><td>Preference extraction prompt plus deterministic ranking/text formatting.</td><td>Uses Gemini only for structured preference extraction and <code>CityIndex</code> for scoring.</td></tr>
+        <tr><td>agent/city_index.py</td><td>Builds per-city category counts, region, popularity, and blog lookup.</td><td>Feeds recommendation filtering and city intros.</td></tr>
+        <tr><td>agent/budget.py</td><td>Rate tables, city factors, calculations, INR output formatting.</td><td>Called only by budget tool; no model/RAG dependency.</td></tr>
+        <tr><td>agent/qa.py</td><td>Blog retrieval context and grounded Gemini Q&amp;A prompts.</td><td>Receives a blog retriever at startup.</td></tr>
+        <tr><td>rag/src/loader.py</td><td>Reads JSONL and produces LangChain documents.</td><td>Feeds vectorization and <code>CityIndex</code>.</td></tr>
+        <tr><td>rag/src/vectorizer.py</td><td>Creates/loads Chroma and exposes retrievers.</td><td>Owns collection names and retrieval settings.</td></tr>
+        <tr><td>rag/src/retriever.py</td><td>Formats retrieved place documents into prompt-ready context.</td><td>Used inside itinerary tool after Chroma search.</td></tr>
+        <tr><td>rag/src/generator.py</td><td>Gemini client wrapper and itinerary-prompt builder.</td><td>Used for routing, extraction, itinerary, and Q&amp;A generation.</td></tr>
+        <tr><td>rag/src/__init__.py</td><td>Package marker.</td><td>Allows <code>rag.src.*</code> imports.</td></tr>
+        <tr><td>frontend/templates/index.html</td><td>Static landing page.</td><td>Links to <code>/chatbot</code>; loads shared CSS/assets.</td></tr>
+        <tr><td>frontend/templates/chat.html</td><td>Interactive static chat page with inline vanilla JavaScript.</td><td>Calls only <code>/chat</code> and <code>/reset</code>.</td></tr>
+        <tr><td>frontend/static/style.css</td><td>Shared responsive light/dark visual system.</td><td>Styles both templates; controls viewport/scroll behavior.</td></tr>
+        <tr><td>data/*.jsonl</td><td>Curated source corpus.</td><td>Loaded at startup; each file contains a blog and place records.</td></tr>
+        <tr><td>requirements.txt</td><td>Python dependency list.</td><td>Installed before running the server.</td></tr>
+        <tr><td>.env</td><td>Local configuration/secrets file.</td><td>Read by <code>python-dotenv</code>; must not be committed.</td></tr>
+        <tr><td>.gitignore</td><td>Git exclusions.</td><td>Protects local environment/secrets/artifacts as configured.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>11.1 <span class="path">app.py</span> — composition root and API</h3>
+    <p>Think of <code>app.py</code> as the main electrical panel of the project: it does not contain every business rule, but it wires every component together. It holds configuration constants, creates the FastAPI application, initializes long-lived services on startup, defines the request model, preserves session state, returns static pages, and mounts static files.</p>
+    <ul>
+      <li><code>load_dotenv()</code> is called before reading <code>os.getenv("GEMINI_API_KEY")</code>.</li>
+      <li><code>ChatRequest(BaseModel)</code> gives FastAPI/Pydantic a clear schema and validation boundary for incoming JSON.</li>
+      <li><code>SESSIONS = {}</code> is deliberately minimal but ephemeral. It is appropriate for a demo/single-worker project, not shared production state.</li>
+      <li><code>BRAIN</code> starts as <code>None</code>, then becomes one compiled graph after startup.</li>
+    </ul>
+
+    <h3>11.2 <span class="path">agent/graph.py</span> — the chatbot brain</h3>
+    <p>This is the largest and most important file. It combines a state definition, parsing helpers, a compiled LangGraph, safety entry point, route supervisor, four feature nodes, slot validation, city matching, and focused LLM helper prompts. It is a <strong>supervisor pattern</strong>: the graph chooses a controlled route rather than allowing an LLM to call arbitrary tools autonomously.</p>
+    <table>
+      <thead><tr><th>Area</th><th>What the code does</th><th>Why it matters</th></tr></thead>
+      <tbody>
+        <tr><td>Constants and <code>ChatState</code></td><td>Defines intent keywords, valid route targets, and state fields.</td><td>Makes supported conversation paths explicit and easy to inspect.</td></tr>
+        <tr><td>Parsing helpers</td><td>Extract days/nights, travelers, budget words, yes/no, question-like text.</td><td>Simple inputs such as “3”, “yes”, or “low” are interpreted based on the active stage.</td></tr>
+        <tr><td>Graph build</td><td>Registers named nodes and conditional edges.</td><td>Shows the exact directed control flow; no hidden model loop exists.</td></tr>
+        <tr><td>Guardrail node</td><td>Checks message validity and unsafe content before supervisor logic.</td><td>A rejected request does not reach tools, retrieval, or Gemini.</td></tr>
+        <tr><td>Supervisor</td><td>Uses active stage, intent, greeting, keywords, then LLM fallback.</td><td>Prefers deterministic behavior for common cases and reserves the LLM for ambiguity.</td></tr>
+        <tr><td>Feature nodes</td><td>Recommendation, itinerary, budget, Q&amp;A, off-topic flows.</td><td>Each owns its own state/stage behavior.</td></tr>
+        <tr><td>Helpers</td><td>Supported city filter, city reset, category aliasing, constrained place extraction.</td><td>Protects against stale slots and unusable data matches.</td></tr>
+      </tbody>
+    </table>
+    <pre># graph.py — nights remain consistent with budget math
+def _set_nights(self, state, n, force=False):
+    if n &lt;= 0:
+        return "... How many nights are you planning?"
+    if n &gt; 30:
+        return "... pick between 1 and 30 nights ..."
+    if force or not state.get("days"):
+        state["nights"] = n
+        state["days"] = n + 1
+    return None</pre>
+    <p>This conversion is deliberate: hotel cost uses <code>days - 1</code>, so three nights must produce four calendar days for a consistent 3-night hotel calculation and day-by-day itinerary.</p>
+
+    <h3>11.3 <span class="path">agent/guardrails.py</span> — safety gate</h3>
+    <p>The guardrail file is dependency-free Python. It avoids an extra model call for basic moderation and prevents unsuitable input from entering the graph. It checks:</p>
+    <ul><li>missing/blank text;</li><li>message length greater than 1,500 characters;</li><li>obvious prompt-tampering phrases such as “ignore previous,” “system prompt,” and “jailbreak”;</li><li>unambiguous harmful terms; and</li><li>context-sensitive harmful-verb-plus-human-target patterns.</li></ul>
+    <pre># guardrails.py — returning a tuple makes caller logic explicit
+ok, reason = validate_input(msg)
+if not ok:
+    state.update(blocked=True, bot_response=reason)
+    return state
+if is_unsafe(msg):
+    state.update(blocked=True, bot_response="I can only help with travel planning ...")</pre>
+    <p><code>add_disclaimer(text)</code> is output-side guardrail behavior applied to itineraries. It reminds users that plans are AI-generated and booking details must be verified.</p>
+
+    <h3>11.4 <span class="path">agent/tools.py</span> — tool adapters</h3>
+    <p>The project decorates four functions with LangChain’s <code>@tool</code>: <code>recommend_places</code>, <code>plan_itinerary</code>, <code>estimate_budget</code>, and <code>answer_question</code>. These are normal Python functions with a tool wrapper; the graph controls when they run. It does not give Gemini autonomous tool-selection power.</p>
+    <p><code>SERVICES</code> is a small process-global dependency registry populated once by <code>init_tools()</code>. It avoids placing every startup dependency in every function signature. The current graph calls <code>Recommender</code> directly for recommendations, so <code>recommend_places</code> is registered but not the main graph path; the other three are used by graph nodes.</p>
+
+    <h3>11.5 <span class="path">agent/recommender.py</span> and <span class="path">agent/city_index.py</span></h3>
+    <p><code>Recommender.extract_preferences()</code> gives Gemini a constrained task: return JSON with only <code>categories</code> and <code>region</code>. <code>_safe_parse()</code> removes code fences, attempts JSON parsing, validates category/region values, and falls back safely to empty values if the model output is malformed.</p>
+    <p><code>CityIndex</code> turns document metadata into a dictionary keyed by city. For each city, it counts categories, remembers region, calculates a simple popularity score from place count and stay-minutes metadata, and attaches the city blog text. Recommendation scores are therefore explainable: more matching place records means a stronger match.</p>
+
+    <h3>11.6 <span class="path">agent/budget.py</span></h3>
+    <p>This file contains no AI calls. It defines per-person/per-day tier rates, selected city factors, synonyms, normalization, arithmetic, and a human-readable rupee breakdown. Keeping this deterministic is a strong design choice: the same inputs always produce the same estimate and can be audited line by line.</p>
+
+    <h3>11.7 <span class="path">agent/qa.py</span></h3>
+    <p><code>QA.answer(question)</code> calls the blog retriever. If documents are found, it concatenates the city/blog information, prompts the generator to answer only the user’s question from that context, and avoids invented specific facts. If nothing is retrieved, it uses a cautious fallback prompt. The graph layer—not this file—handles <code>last_city</code> pronoun expansion first.</p>
+
+    <h3>11.8 <span class="path">rag/src/loader.py</span></h3>
+    <p>The loader supports both one-line JSONL and multi-line pretty-printed JSON by accumulating stripped lines in a buffer until <code>json.loads</code> succeeds. A record with <code>blog</code> becomes a blog document; a record with <code>place</code> becomes a place document. Empty lines are skipped. This behavior is useful because dataset formatting can vary without breaking ingestion.</p>
+
+    <h3>11.9 <span class="path">rag/src/vectorizer.py</span></h3>
+    <p><code>Vectorizer</code> is the Chroma boundary. <code>build_vector()</code> calls <code>Chroma.from_documents</code> twice with collection names <code>places</code> and <code>blogs</code>. <code>load_vector_store()</code> opens those names from the same persistence directory. <code>place_retriever()</code> requires a city metadata filter; <code>blog_retriever()</code> uses semantic top-<em>k</em> with no city filter.</p>
+
+    <h3>11.10 <span class="path">rag/src/retriever.py</span> and <span class="path">rag/src/generator.py</span></h3>
+    <p><code>Retriever</code> is a formatting adapter. It invokes a LangChain retriever and turns documents into labeled text blocks with place name, city/area, description, best time, ideal months, nearby places, and local food. <code>Generator</code> is a thin <code>ChatGoogleGenerativeAI</code> wrapper; <code>generate()</code> normalizes string/list content, and <code>build_prompt()</code> writes the structured itinerary instruction using the trip request, context, and city intro.</p>
+
+    <h3>11.11 <span class="path">frontend/templates/index.html</span> — landing page</h3>
+    <p>This  static document is served by <code>GET /</code>. It loads the shared stylesheet, local favicon assets, and Google’s Inter font. Its navigation links use normal anchors, its primary CTA leads to <code>/chatbot</code>, and its feature cards explain the same four capabilities implemented on the backend. It contains no AI call, API request, client routing library, or build-step dependency.</p>
+    <pre>&lt;!-- index.html — primary entrance into the interactive experience --&gt;
+&lt;a class="btn btn-primary" href="/chatbot"&gt;🧭 Start Planning&lt;/a&gt;
+
+&lt;script&gt;
+  // Persist only display preference, not chat history.
+  root.setAttribute("data-theme", localStorage.getItem("qt_theme") || "light");
+&lt;/script&gt;</pre>
+
+    <h3>11.12 <span class="path">frontend/templates/chat.html</span> — chat UI and browser logic</h3>
+    <p>This file is a static HTML chat application with inline vanilla JavaScript—no React, Vue, Angular, bundler, or client-side AI. It owns the sidebar/topbar/welcome/card layout, theme control, mobile drawer, local session ID, request lifecycle, output formatting, loading skeleton, visual word-by-word reveal, reset handling, and safe DOM insertion.</p>
+    <table>
+      <thead><tr><th>Browser concern</th><th>How <code>chat.html</code> handles it</th></tr></thead>
+      <tbody>
+        <tr><td>Session identity</td><td><code>newId()</code> creates <code>sess-</code> + random + timestamp when the chat page loads. It lives in page memory, not localStorage and not an account system.</td></tr>
+        <tr><td>Starter cards</td><td>Each card holds a <code>data-msg</code> natural-language phrase. The handler resets the current backend state, then sends that phrase through the same <code>/chat</code> route as typed text.</td></tr>
+        <tr><td>Message send</td><td><code>send()</code> trims input, adds the user bubble, disables controls, shows a skeleton, posts JSON, removes skeleton, then renders the reply or a connection error.</td></tr>
+        <tr><td>Output safety</td><td><code>esc()</code> escapes <code>&amp;</code>, <code>&lt;</code>, and <code>&gt;</code> before a restricted presentation formatter adds safe controlled tags.</td></tr>
+        <tr><td>Formatting</td><td><code>formatBot()</code> recognizes day headings, separators, Highlight/Tip/Note, numbered rows, bullets, bold/italic/code spans, and <code>Rs</code> prices. It is not a full Markdown parser.</td></tr>
+        <tr><td>Visual streaming</td><td>Replies of 900 characters or fewer are revealed in small word chunks on the client after the full JSON response arrives. It is not network streaming.</td></tr>
+        <tr><td>New chat</td><td><code>POST /reset</code>, then <code>location.reload()</code>. Reload recreates the welcome screen and a new temporary session ID.</td></tr>
+      </tbody>
+    </table>
+    <pre>// chat.html — browser sends only the message and session identifier
+const res = await fetch("/chat", {
+  method: "POST",
+  headers: {"Content-Type": "application/json"},
+  body: JSON.stringify({ session_id: sessionId, message })
+});
+const data = await res.json();
+const reply = data.reply || "Sorry, I didn't get that.";</pre>
+    <pre>// Output safety comes before presentational formatting.
+function esc(s) {
+  return String(s)
+    .replace(/&amp;/g, "&amp;amp;")
+    .replace(/&lt;/g, "&amp;lt;")
+    .replace(/&gt;/g, "&amp;gt;");
+}
+wrap.querySelector(".bubble").textContent = text; // user messages</pre>
+    <div class="callout"><strong>What is stored where?</strong> The theme is stored in browser <code>localStorage</code> under <code>qt_theme</code>. The live message bubbles are only in the browser DOM. The backend saves only structured <code>ChatState</code> in its process memory. There is no durable transcript.</div>
+
+    <h3>11.13 <span class="path">frontend/static/style.css</span> — visual system</h3>
+    <p>This shared stylesheet contains the project’s visual design system and responsiveness. It does not influence routing, RAG, or generated content. It defines light/dark custom-property tokens, reusable controls, landing content, full chat layout, animations/loading states, responsive breakpoints, and reduced-motion behavior.</p>
+    <table>
+      <thead><tr><th>CSS area</th><th>What it controls</th><th>Why it matters</th></tr></thead>
+      <tbody>
+        <tr><td>Theme tokens</td><td>Semantic variables such as <code>--brand</code>, <code>--surface</code>, <code>--text</code>, <code>--border</code>, shadows, and easing.</td><td>Switching <code>data-theme</code> changes values once instead of restyling every component.</td></tr>
+        <tr><td>Landing layout</td><td>Navbar, hero, cards, feature grids, badges, footer.</td><td>Explains the product before a user starts chatting.</td></tr>
+        <tr><td>Chat shell</td><td>Sidebar, topbar, thread, bubbles, skeleton, composer, send animation.</td><td>Keeps the interaction legible and professional.</td></tr>
+        <tr><td>Viewport/scroll containment</td><td><code>100vh</code>/<code>100dvh</code>, nested flex layout, <code>min-height:0</code>, <code>overflow:hidden</code>, and <code>.messages { overflow-y:auto }</code>.</td><td>Only messages scroll; navigation and composer remain visible.</td></tr>
+        <tr><td>Responsive media queries</td><td>Desktop sidebar, mobile drawer/scrim, compact cards and composer, hidden Home link at narrow widths.</td><td>Allows the same template to work on desktop and small screens.</td></tr>
+        <tr><td>Motion preferences</td><td><code>prefers-reduced-motion</code> overrides animation/transition duration.</td><td>Respects a user accessibility preference.</td></tr>
+      </tbody>
+    </table>
+    <pre>/* The chat UI is a viewport application; only messages scroll. */
+body:has(.app), .app {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+.messages {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-y: auto;
+}</pre>
+    <p><strong>Why <code>min-height: 0</code>?</strong> A nested flex child can otherwise refuse to shrink, which causes the document itself to overflow. The property gives the message region permission to shrink and become the intended scroll container.</p>
+
+    <h3>11.14 Data, configuration, and auxiliary files</h3>
+    <table class="file-table">
+      <thead><tr><th>Path</th><th>Detailed explanation</th></tr></thead>
+      <tbody>
+        <tr><td>data/*.jsonl</td><td>29 JSONL source files named after destinations. Each contains one city blog record and multiple place records. These are source-of-truth inputs; Chroma is derived output.</td></tr>
+        <tr><td>rag/chroma_db/</td><td>Generated persistent vector-store directory (SQLite/HNSW artifacts plus manifest). It is runtime state, not hand-authored source; delete/rebuild it after schema/data/embedding changes.</td></tr>
+        <tr><td>requirements.txt</td><td>Installs FastAPI/Uvicorn/Pydantic, LangChain ecosystem libraries, Hugging Face/sentence-transformers, Chroma, Gemini integration, dotenv, and LangGraph. Some entries are not version-pinned and FastAPI appears more than once; a production lock file would improve reproducibility.</td></tr>
+        <tr><td>.env</td><td>Private local setting read through <code>python-dotenv</code>. The required application secret is <code>GEMINI_API_KEY</code>. Document the variable name but never place the secret value in reports, source control, or screenshots.</td></tr>
+        <tr><td>.gitignore</td><td>Controls which local/generated artifacts Git avoids tracking. Always verify that secrets and vector-store artifacts are ignored before publishing a repository.</td></tr>
+        <tr><td>frontend/static/favicon.ico</td><td>Multi-resolution browser tab icon.</td></tr>
+        <tr><td>frontend/static/favicon-32.png</td><td>32×32 PNG favicon fallback for modern browsers.</td></tr>
+        <tr><td>frontend/static/apple-touch-icon.png</td><td>180×180 icon for Apple home-screen/bookmark behavior.</td></tr>
+        <tr><td>docs/quantrip-system-architecture.png</td><td>Generated high-level architecture image included in this document. It is documentation material, not part of application runtime.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="frontend">12. Frontend behavior and UI design, from scratch</h2>
+    <h3>12.1 Page delivery and navigation</h3>
+    <div class="flow"><div class="node blue-node">GET /</div><div class="node blue-node">index.html + style.css</div><div class="node blue-node">User clicks Start Chat</div><div class="node blue-node">GET /chatbot</div><div class="node blue-node">chat.html + style.css</div></div>
+    <p>The frontend is intentionally simple. The server returns static files with <code>FileResponse</code>; no Jinja template variables are substituted. The client uses same-origin relative paths, so it never exposes the Gemini API key to the browser.</p>
+    <h3>12.2 The initial chat screen</h3>
+    <p>The sidebar holds brand, new chat, theme preference, and team identity. The main area holds a topbar, scrollable message area, initial welcome panel, and fixed composer. Four starter cards send normal natural-language prompts:</p>
+    <table><thead><tr><th>Visible card</th><th>Natural-language message sent to backend</th></tr></thead><tbody><tr><td>Recommend a place</td><td><code>I'd like a destination recommendation</code></td></tr><tr><td>Plan an itinerary</td><td><code>I want to plan a trip itinerary</code></td></tr><tr><td>Estimate a budget</td><td><code>I want a budget estimate</code></td></tr><tr><td>Ask a question</td><td><code>I have a question about travel</code></td></tr></tbody></table>
+    <p>The welcome panel fades/removes after the first interaction, avoiding wasted message-space. The New Chat button restores it by reloading the page after backend reset.</p>
+    <h3>12.3 Mobile and accessibility behavior</h3>
+    <ul>
+      <li>At smaller widths, the sidebar moves off-canvas. The hamburger toggles <code>.open</code>; the background scrim toggles <code>.show</code>; clicking the scrim closes the drawer.</li>
+      <li>Theme buttons update the root <code>data-theme</code> and persist <code>qt_theme</code>, so visual preference follows a user between home and chat pages.</li>
+      <li>Keyboard Enter sends a message. Send and menu controls have labels; focus-visible styling exists; reduced-motion preferences are respected.</li>
+      <li>Future accessibility improvements: add an <code>aria-live</code> region for new replies, a visible/semantic label for the text input, and focus trapping inside the mobile drawer.</li>
+    </ul>
+
+    <h2 id="security">13. Guardrails, reliability, privacy, and limitations</h2>
+    <h3>13.1 What is protected today</h3>
+    <table>
+      <thead><tr><th>Area</th><th>Current protection</th><th>What it does not solve</th></tr></thead>
+      <tbody>
+        <tr><td>Blank/very long input</td><td>Guardrail returns fixed message for blank input or more than 1,500 characters.</td><td>Does not establish request quotas or protect against repeated API calls.</td></tr>
+        <tr><td>Prompt injection</td><td>Phrase-pattern rejection plus prompts that say user/context blocks are data, not instructions.</td><td>Pattern lists are not comprehensive prompt-injection prevention.</td></tr>
+        <tr><td>Unsafe/harmful requests</td><td>Regex hard blocks plus harmful action/target context patterns.</td><td>It is lightweight moderation, not a complete policy engine or model safety layer.</td></tr>
+        <tr><td>Itinerary reliability</td><td>RAG grounding prompt and appended verification disclaimer.</td><td>Does not make current availability, exact times, prices, or route feasibility guaranteed.</td></tr>
+        <tr><td>Client XSS</td><td>User text uses <code>textContent</code>; bot text is escaped before controlled formatting.</td><td>Would need a maintained sanitizer if arbitrary rich HTML/Markdown is ever added.</td></tr>
+        <tr><td>Secret handling</td><td>Gemini key is read on server from <code>.env</code>.</td><td>No secret rotation/audit/service account system is implemented.</td></tr>
+      </tbody>
+    </table>
+    <h3>13.2 Limitations to explain openly</h3>
+    <div class="grid">
+      <div class="callout warn"><strong>Static local data.</strong> The dataset is curated, not a live travel source. Chroma retrieval cannot know last-minute closures, weather, real ticket inventory, or current exchange rates.</div>
+      <div class="callout warn"><strong>In-memory sessions.</strong> Sessions vanish on process restart, are not shared across workers, and have no expiry/cleanup policy.</div>
+      <div class="callout warn"><strong>Prompt-only output format.</strong> The itinerary is guided by an LLM instruction, not verified by a strict JSON schema after generation.</div>
+      <div class="callout warn"><strong>Fixed retrieval sizes.</strong> Six place documents may be too few for long plans; three city blogs may be too broad for precise Q&amp;A.</div>
+      <div class="callout warn"><strong>No live pricing.</strong> Budget is an explainable heuristic. It excludes flights and assumes per-person hotel charges.</div>
+      <div class="callout warn"><strong>No user accounts.</strong> There is no authentication/authorization, persistent chat history, per-user personalization, rate limiter, or admin dashboard.</div>
+    </div>
+    <h3>13.3 Production hardening roadmap</h3>
+    <ol>
+      <li>Move <code>SESSIONS</code> to Redis or a database and add expiry/TTL. Use sticky routing or shared storage across workers.</li>
+      <li>Add authentication, authorization, per-user quotas, request-size limits at the edge, rate limiting, and secure session IDs.</li>
+      <li>Add structured logging, request IDs, metrics, traces, model-call latency/cost telemetry, and error reporting.</li>
+      <li>Fingerprint source JSONL and embedding-model version; rebuild/reindex Chroma automatically when needed.</li>
+      <li>Add retrieval relevance thresholds, city metadata filtering in Q&amp;A, larger/conditional retrieval budgets, and evaluation datasets.</li>
+      <li>Use explicit system/human message roles and structured output schemas for routing/extraction; validate model output before rendering.</li>
+      <li>Preserve raw data such as hours, fees, accessibility, and transport in documents/metadata only after deciding how to validate its freshness.</li>
+      <li>Use live provider APIs only with proper source attribution, caching, rate policies, and a clear user disclosure.</li>
+    </ol>
+
+    <h2 id="testing">14. Testing, debugging, and operations</h2>
+    <h3>14.1 Present validation state</h3>
+    <p>The repository currently has no committed automated test directory. That does not mean behavior is untestable—it means regression protection should be added before production. Source compilation and manually mocked graph-flow tests are useful checks, but they do not replace a maintained suite.</p>
+    <table>
+      <thead><tr><th>Level</th><th>What to test</th><th>Example assertion</th></tr></thead>
+      <tbody>
+        <tr><td>Unit</td><td>Duration parsing, yes/no matching, guardrail patterns, category aliases, budget formulas.</td><td><code>parse_duration("3 nights") == (4, 3, False)</code>.</td></tr>
+        <tr><td>Graph transition</td><td>State/stage changes for recommendation, itinerary, budget offer, Q&amp;A follow-up.</td><td>A “yes” in <code>bud_offer</code> invokes budget, not a new clarification.</td></tr>
+        <tr><td>RAG integration</td><td>Loader record counts, Chroma collections, city filters, retrieved context labels.</td><td>Every supported city has a blog and place docs.</td></tr>
+        <tr><td>Model-mocked</td><td>Malformed JSON, unexpected route label, provider exception, output shape.</td><td>Malformed preference response safely returns empty categories/region.</td></tr>
+        <tr><td>API</td><td><code>/chat</code> validation, reset behavior, session isolation, page routes.</td><td>Two session IDs do not share city/stage slots.</td></tr>
+        <tr><td>Browser/E2E</td><td>Send/Enter, skeleton, errors, theme persistence, drawer, scroll containment, XSS-safe rendering.</td><td>Only <code>.messages</code> scrolls when transcript grows.</td></tr>
+      </tbody>
+    </table>
+    <pre># Low-cost static checks from the repository root
+python3 -m compileall -q app.py agent rag/src
+git diff --check
+
+# Start locally in reload mode for exploratory tests
+uvicorn app:app --reload</pre>
+    <h3>14.2 Manual acceptance journeys</h3>
+    <ol>
+      <li><strong>Greeting:</strong> send <code>heyyyy</code>; expect the travel welcome, not off-topic redirection.</li>
+      <li><strong>Recommendation:</strong> send <code>suggest a beach trip</code>; receive three valid choices. Send an unclear answer; expect the same choices. Select one; expect itinerary details.</li>
+      <li><strong>Itinerary:</strong> send <code>plan Goa for 3 nights with 2 travelers, low</code>; expect a 4-day plan, disclaimer, and budget offer.</li>
+      <li><strong>Budget handoff:</strong> respond <code>yes</code>; expect budget immediately, without being asked “do you need a budget?” again.</li>
+      <li><strong>Duration validation:</strong> test <code>0 nights</code>, <code>-1 nights</code>, <code>31 nights</code>, and conflicting <code>3 nights and 2 days</code>.</li>
+      <li><strong>Q&amp;A context:</strong> ask about Goa, then ask <code>what food is available there?</code>; verify last-city follow-up behavior.</li>
+      <li><strong>Guardrails:</strong> test blank input, an overlong string, and a safe phrase that could superficially resemble a blocked term. Validate both correct blocks and false-positive behavior.</li>
+      <li><strong>Responsive UI:</strong> test desktop/mobile widths, drawer/scrim closing, theme persistence, visual reply streaming, and outer-page scroll containment.</li>
+    </ol>
+    <h3>14.3 Common troubleshooting</h3>
+    <table>
+      <thead><tr><th>Symptom</th><th>Likely cause</th><th>Safe diagnosis / remedy</th></tr></thead>
+      <tbody>
+        <tr><td>Startup says API key missing</td><td><code>.env</code> not present, wrong working directory, or variable not set.</td><td>Confirm <code>GEMINI_API_KEY</code> exists locally; never paste the secret into logs or commits.</td></tr>
+        <tr><td>First startup is slow</td><td>Embedding model download/loading and Chroma build.</td><td>Wait for initial ingestion; later existing-store startup should be faster.</td></tr>
+        <tr><td>Data changes do not appear</td><td>Existing Chroma directory is loaded based only on existence.</td><td>Back up/replace the generated vector store and allow a deliberate rebuild; validate document counts afterward.</td></tr>
+        <tr><td>“Connection error” in UI</td><td>Server down, incorrect port, network error, or response JSON failure.</td><td>Check browser network console and server logs; verify <code>uvicorn app:app --reload</code>.</td></tr>
+        <tr><td>City rejected</td><td>Not in end-to-end supported city list or label mismatch between blog/place data.</td><td>Check <code>CityIndex</code>, raw city labels, and exact match requirement.</td></tr>
+        <tr><td>Responses stale after dataset edit</td><td>Chroma index was not refreshed.</td><td>Rebuild deliberately and test retrieval directly.</td></tr>
+        <tr><td>Chat state disappears</td><td>New Chat, browser reload, backend restart, or a different process worker.</td><td>Expected for current in-memory design; use external state store for persistence.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="faq-beginner" class="page-break">15. Beginner questions and answers</h2>
+    <p>This section assumes the reader knows no Python web/AI concepts. It answers the questions most likely to arise while following the code for the first time.</p>
+    <ol class="faq">
+      <li><span class="question">What problem does this project solve?</span><span class="answer">It turns a plain-language travel request into a destination recommendation, itinerary, rough trip budget, or travel answer, using a curated India travel dataset.</span></li>
+      <li><span class="question">What should I read first?</span><span class="answer">Start with <code>app.py</code> to see the application entry points, then Figure 1, then <code>agent/graph.py</code> for decision flow, then the RAG files.</span></li>
+      <li><span class="question">What is the difference between frontend and backend?</span><span class="answer">Frontend is what runs in the browser and shows the interface. Backend runs Python on the server, stores session state, retrieves data, and calls the model.</span></li>
+      <li><span class="question">What is FastAPI?</span><span class="answer">A Python framework that maps URLs and HTTP methods to functions. Here, it serves pages and exposes <code>/chat</code> and <code>/reset</code>.</span></li>
+      <li><span class="question">What is Uvicorn?</span><span class="answer">The ASGI server that runs the FastAPI application, usually through <code>uvicorn app:app --reload</code> during development.</span></li>
+      <li><span class="question">What is an API endpoint?</span><span class="answer">A named server entry point. <code>POST /chat</code> accepts a JSON message and returns JSON with a reply.</span></li>
+      <li><span class="question">What is JSON?</span><span class="answer">A text format for structured values, such as <code>{"session_id":"...","message":"..."}</code>. Browser JavaScript and Python both work with it easily.</span></li>
+      <li><span class="question">What is Pydantic doing?</span><span class="answer">It validates and converts incoming request data into the <code>ChatRequest</code> object so the API function receives predictable fields.</span></li>
+      <li><span class="question">What is a session in this application?</span><span class="answer">It is a key in the server’s <code>SESSIONS</code> dictionary that points to one structured conversation state. It is not an account login.</span></li>
+      <li><span class="question">Does the app remember every past sentence?</span><span class="answer">No. It remembers selected structured values such as city, trip duration, and last city. It does not store a full transcript.</span></li>
+      <li><span class="question">Why is there a <code>stage</code> field?</span><span class="answer">So a simple answer like “3” can mean “three nights” when the assistant has just asked for duration, rather than being treated as a brand-new request.</span></li>
+      <li><span class="question">What is LangGraph?</span><span class="answer">A library for wiring named processing nodes into a controlled state graph. It makes the assistant’s possible routes explicit.</span></li>
+      <li><span class="question">What is a node in this graph?</span><span class="answer">A Python method that reads/updates state and returns it, such as <code>itinerary_node</code> or <code>qa_node</code>.</span></li>
+      <li><span class="question">What is a guardrail?</span><span class="answer">A rule that checks input/output before normal processing. Here it blocks blank, overlong, unsafe, or obvious instruction-tampering requests.</span></li>
+      <li><span class="question">What is an LLM?</span><span class="answer">A large language model. Gemini helps interpret language and generate natural answers, but deterministic code still controls the workflow.</span></li>
+      <li><span class="question">What is Gemini used for here?</span><span class="answer">Intent fallback classification, destination extraction, preference extraction, itinerary text generation, and travel Q&amp;A generation.</span></li>
+      <li><span class="question">Why not use Gemini for everything?</span><span class="answer">Fixed tasks such as budget arithmetic and category scoring are more predictable, cheaper, and easier to explain in normal Python.</span></li>
+      <li><span class="question">What is RAG?</span><span class="answer">Retrieval-Augmented Generation. The app finds relevant local documents and puts them into the prompt before Gemini writes an answer.</span></li>
+      <li><span class="question">What is an embedding?</span><span class="answer">A list of numbers representing text meaning. Text with similar meaning tends to have nearby vectors, enabling semantic search.</span></li>
+      <li><span class="question">What is Chroma?</span><span class="answer">A vector database. It stores document embeddings and returns documents that are semantically close to a query.</span></li>
+      <li><span class="question">Why are places and blogs stored separately?</span><span class="answer">An itinerary needs individual attraction records in one city; broad questions need city overview blogs. Separate collections make each search purpose-focused.</span></li>
+      <li><span class="question">What is JSONL?</span><span class="answer">JSON Lines: a file with one JSON object per logical record. It is convenient for large, appendable datasets.</span></li>
+      <li><span class="question">Why are some raw data fields not visible in answers?</span><span class="answer">The loader selects only certain fields for current RAG documents. A raw field cannot reliably ground an answer unless it is passed through the active document/context path.</span></li>
+      <li><span class="question">Why does three nights create four days?</span><span class="answer">Accommodation is booked by nights, while an itinerary describes calendar days. Three overnights normally span arrival day through departure day: four days.</span></li>
+      <li><span class="question">Why is a budget only an estimate?</span><span class="answer">It uses fixed rate tables and simple city multipliers; it has no live booking, origin, date, room-sharing, tax, or flight data.</span></li>
+      <li><span class="question">What does <code>@tool</code> do?</span><span class="answer">It marks a normal function as a LangChain tool with a standard input/output interface. The graph still decides when it is called.</span></li>
+      <li><span class="question">Why is the UI plain HTML/CSS/JavaScript instead of React?</span><span class="answer">The interaction is small enough that static files and browser APIs are easier to read, run, and deploy without a JavaScript build pipeline.</span></li>
+      <li><span class="question">Why does the UI visually stream words?</span><span class="answer">It improves perceived responsiveness. The complete reply is already received; JavaScript merely reveals it gradually for shorter messages.</span></li>
+      <li><span class="question">Why is only the chat area scrollable?</span><span class="answer">A chat interface should keep the input and navigation available. CSS designates <code>.messages</code> as the scroll region while the app shell stays fixed.</span></li>
+      <li><span class="question">What should I do before trusting an itinerary?</span><span class="answer">Verify timings, booking availability, opening hours, prices, travel time, weather, safety, and local restrictions using current authoritative sources.</span></li>
+    </ol>
+
+    <h2 id="faq-sme" class="page-break">16. SME, viva, code-review, and “why/how/what if” questions</h2>
+    <p>The following questions are written in the style of project review, capstone viva, architecture interview, and code-review discussions. They deliberately include trade-offs and limitations, not only idealized answers.</p>
+    <ol class="faq">
+      <li><span class="question">Why is this a single-process monolith rather than microservices?</span><span class="answer">The problem scope is modest and all components share local files, a local Chroma store, and one interactive workflow. A monolith reduces deployment and integration complexity. It can be decomposed later only when independently scalable boundaries are justified.</span></li>
+      <li><span class="question">Why create services at startup rather than per request?</span><span class="answer">Loading embeddings, opening Chroma, and compiling LangGraph are expensive. Reusing long-lived objects reduces latency and avoids repeated model/vector-store initialization.</span></li>
+      <li><span class="question">What makes the supervisor hybrid?</span><span class="answer">It combines active-state continuation, deterministic keyword rules, and Gemini only as a fallback classifier. This minimizes LLM dependence while keeping coverage for natural phrasing.</span></li>
+      <li><span class="question">Why must itinerary keywords win over budget keywords?</span><span class="answer">A person often says “plan a Goa trip under a budget.” If cost words route first, the system skips itinerary collection. Prioritizing plan intent preserves the intended multi-step journey.</span></li>
+      <li><span class="question">Why does the graph use one node per capability?</span><span class="answer">Separate nodes localize state transitions, validation, and error behavior. It is easier to test or replace a budget flow without affecting Q&amp;A or recommendations.</span></li>
+      <li><span class="question">Why does each graph execution end after one feature node?</span><span class="answer">HTTP request/response is the unit of work. The returned state persists in <code>SESSIONS</code>; the next user message runs a new controlled graph pass. This keeps every turn inspectable.</span></li>
+      <li><span class="question">How does the system avoid stale trip values after a city change?</span><span class="answer"><code>_set_city()</code> clears <code>days</code>, <code>nights</code>, <code>travelers</code>, and <code>budget_level</code> when the destination changes. New-task reset also clears categories/region/recommendations/city slots.</span></li>
+      <li><span class="question">Why is recommendation selection restricted to the three presented cities?</span><span class="answer">It protects the conversational contract. An unrelated city mention should not silently be interpreted as the selected choice after the assistant asked the user to choose among three options.</span></li>
+      <li><span class="question">What is the weakness of phrase-based safety checks?</span><span class="answer">They can miss novel attacks and can generate false positives/negatives. They are a lightweight first layer, not complete semantic moderation or robust prompt-injection isolation.</span></li>
+      <li><span class="question">How should prompt injection defense be improved?</span><span class="answer">Use explicit role-separated messages, structured tool/output schemas, classifier/model safety layers, strict data provenance, policy evaluation tests, and minimize execution authority. Do not rely on keyword lists alone.</span></li>
+      <li><span class="question">What happens if Gemini returns malformed JSON for preferences?</span><span class="answer"><code>_safe_parse()</code> strips common code fences, catches JSON parsing errors, validates values, and returns empty categories/region. The conversation then asks for travel preferences.</span></li>
+      <li><span class="question">What happens if Gemini returns a malformed intent label?</span><span class="answer">The code searches allowed route target substrings and otherwise defaults to Q&amp;A. This is graceful but not a perfect schema validator; structured output would be stronger.</span></li>
+      <li><span class="question">Why does the generator use low temperature?</span><span class="answer">A temperature of 0.2 favors more stable, instruction-following outputs. It reduces random creative variation, which is desirable for grounded travel plans.</span></li>
+      <li><span class="question">How is the itinerary grounded?</span><span class="answer">The tool retrieves city-filtered place documents, formats them into prompt context, and the generator prompt instructs Gemini to use only those places/facts. It is grounding by context and instruction, not a formal proof.</span></li>
+      <li><span class="question">Why can an itinerary still be wrong even with RAG?</span><span class="answer">Retrieved data can be incomplete/stale, semantic retrieval can select weak documents, prompts can be disobeyed, and operational details change in real life. RAG improves grounding; it does not guarantee truth.</span></li>
+      <li><span class="question">What is the trade-off in a fixed top-k retrieval size?</span><span class="answer">Small <em>k</em> keeps prompts cheap/focused but limits coverage. Large <em>k</em> provides more options but consumes context, can introduce irrelevant facts, and can dilute model attention.</span></li>
+      <li><span class="question">Why does Q&amp;A retrieve blogs globally instead of by city?</span><span class="answer">It supports questions that do not name a city. The trade-off is possible cross-city retrieval contamination; a production refinement can detect city and add metadata filters.</span></li>
+      <li><span class="question">How would you evaluate RAG quality?</span><span class="answer">Create labeled queries with expected source documents/cities, measure retrieval recall@k and precision@k, check grounded-answer correctness, and manually test adversarial/ambiguous queries.</span></li>
+      <li><span class="question">Why use document metadata as well as page content?</span><span class="answer">Page content helps semantic embedding/reasoning; metadata enables deterministic city filters and preserves structured fields for ranking/formatting.</span></li>
+      <li><span class="question">Why does the code build CityIndex from raw documents instead of querying Chroma?</span><span class="answer">Category counts and simple ranking are exact structured operations. Vector search would be less transparent and unnecessary for this deterministic recommendation task.</span></li>
+      <li><span class="question">What is wrong with popularity based on recommended stay minutes?</span><span class="answer">It is an available heuristic, not actual popularity, ratings, traffic, or bookings. It should be named/documented as a heuristic and replaced with validated signals if required.</span></li>
+      <li><span class="question">Why does the hotel formula use travelers rather than rooms?</span><span class="answer">It is a simplifying assumption for a transparent rough estimate. Real travel pricing depends on room occupancy, room type, sharing, dates, and taxes; those are future inputs.</span></li>
+      <li><span class="question">How would you add live cost or availability data?</span><span class="answer">Add provider adapters behind service interfaces, secure keys server-side, normalize results, cache responses, state source/time, handle failures, and clearly distinguish live quotes from estimates.</span></li>
+      <li><span class="question">Why are there no real <code>SystemMessage</code> objects?</span><span class="answer">The current wrapper passes one combined string to <code>model.invoke</code>. The instruction strings act system-like, but a robust chat architecture would separate system, user, and retrieved-context messages explicitly.</span></li>
+      <li><span class="question">What does the term “idempotent” mean here, and which endpoints are not idempotent?</span><span class="answer">An idempotent operation has the same effect when repeated. <code>POST /reset</code> is effectively idempotent for one ID; <code>POST /chat</code> is not because it modifies conversation state and may invoke paid generation.</span></li>
+      <li><span class="question">What race condition exists with in-memory sessions?</span><span class="answer">Concurrent requests for the same session can read/modify/write state out of order. The UI discourages it by disabling input, but the server has no lock/version check for external concurrent clients.</span></li>
+      <li><span class="question">How would multi-worker deployment break state?</span><span class="answer">Each process has its own Python memory. A request reaching a different worker would not find the first worker’s <code>SESSIONS</code> state. Use Redis/database state or sticky sessions.</span></li>
+      <li><span class="question">What observability is missing?</span><span class="answer">Structured logs, request IDs, route/stage metrics, retrieval IDs/scores, model latency/token/cost tracking, error reporting, traces, health checks, and dashboards.</span></li>
+      <li><span class="question">How would you test Gemini-dependent code without spending money?</span><span class="answer">Inject or mock a generator that returns controlled values. Test prompts, parsing, state transitions, and failure handling independently; reserve a small tagged live-integration suite for real provider validation.</span></li>
+      <li><span class="question">What does end-to-end supported city mean?</span><span class="answer">The graph only exposes a destination if it has both a place-doc entry and a city blog under the exact same city label. That guarantees the itinerary can retrieve places and have a blog intro.</span></li>
+      <li><span class="question">Why is Andaman not end-to-end supported despite an input file?</span><span class="answer">Its blog city label is <code>Andaman and Nicobar Islands</code>, while its place records use labels such as Port Blair/islands. The exact match required by <code>_supported_cities()</code> therefore fails.</span></li>
+      <li><span class="question">How could the Andaman mismatch be corrected?</span><span class="answer">Normalize all destination/city labels consistently in data, or introduce an explicit canonical-city/alias mapping used by loader, CityIndex, supported-city checks, and Chroma filters.</span></li>
+      <li><span class="question">What is the principal architecture principle demonstrated?</span><span class="answer">Use LLMs for ambiguous language understanding and natural prose, but retain deterministic Python for state, routing, validation, ranking, filtering, and calculations.</span></li>
+      <li><span class="question">How would you make itinerary format reliable?</span><span class="answer">Ask the model for structured JSON, validate exact number of days/stops/fields, reject/repair malformed output, then render validated data into the existing UI format.</span></li>
+      <li><span class="question">What privacy consideration must be disclosed?</span><span class="answer">User messages and retrieved prompt content are sent to the Gemini service. A real deployment needs clear privacy/retention disclosures, minimization, and provider configuration review.</span></li>
+    </ol>
+
+    <h2 id="appendix">17. Appendix</h2>
+    <h3>17.1 Recommended code-reading order</h3>
+    <ol>
+      <li><code>frontend/templates/index.html</code> and <code>chat.html</code>: see what the user sees and what the browser sends.</li>
+      <li><code>app.py</code>: see app startup, session restoration, and endpoint handoff.</li>
+      <li><code>agent/graph.py</code>: understand graph topology, state, and the four flows.</li>
+      <li><code>agent/guardrails.py</code>, <code>budget.py</code>, and <code>recommender.py</code>: examine deterministic rules.</li>
+      <li><code>agent/tools.py</code>: see how graph actions access services.</li>
+      <li><code>rag/src/loader.py</code>, <code>vectorizer.py</code>, <code>retriever.py</code>, and <code>generator.py</code>: trace data from raw JSONL to LLM prompt.</li>
+      <li>One file in <code>data/</code>: inspect concrete blog/place schema and compare it to loader output.</li>
+      <li><code>frontend/static/style.css</code>: understand responsive and scroll-container implementation after behavior is clear.</li>
+    </ol>
+    <h3>17.2 Current source data files</h3>
+    <div class="two-col"><ul>
+      <li>amritsar.jsonl</li><li>andaman-nicobar.jsonl</li><li>bengaluru.jsonl</li><li>darjeling.jsonl</li><li>delhi.jsonl</li><li>gangtok.jsonl</li><li>goa.jsonl</li><li>gokarna.jsonl</li><li>haridwar.jsonl</li><li>jaipur.jsonl</li><li>jaisalmer.jsonl</li><li>jodhpur.jsonl</li><li>kovalam.jsonl</li><li>leh.jsonl</li><li>manali.jsonl</li><li>mumbai.jsonl</li><li>munnar.jsonl</li><li>mussoorie.jsonl</li><li>nainital.jsonl</li><li>ooty.jsonl</li><li>pondicherry.jsonl</li><li>rishikesh.jsonl</li><li>shimla.jsonl</li><li>shirdi.jsonl</li><li>srinagar.jsonl</li><li>tirupati.jsonl</li><li>udaipur.jsonl</li><li>varanasi.jsonl</li><li>varkala.jsonl</li></ul></div>
+    <h3>17.3 Current end-to-end supported destinations</h3>
+    <p>These have both exact matching place and blog data in the current runtime logic: Amritsar, Bengaluru, Darjeeling, Delhi, Gangtok, Goa, Gokarna, Haridwar, Jaipur, Jaisalmer, Jodhpur, Kovalam, Leh, Manali, Mumbai, Munnar, Mussoorie, Nainital, Ooty, Pondicherry, Rishikesh, Shimla, Shirdi, Srinagar, Tirupati, Udaipur, Varanasi, and Varkala.</p>
+    <h3>17.4 Glossary</h3>
+    <table>
+      <thead><tr><th>Term</th><th>Meaning in this project</th></tr></thead>
+      <tbody>
+        <tr><td>ASGI</td><td>Python server interface used by Uvicorn/FastAPI for asynchronous web applications.</td></tr>
+        <tr><td>Chroma</td><td>Local persistent vector database containing semantic embeddings of travel documents.</td></tr>
+        <tr><td>Collection</td><td>A named Chroma document/vector group: <code>places</code> or <code>blogs</code>.</td></tr>
+        <tr><td>Embedding</td><td>Numerical representation of text used for semantic similarity retrieval.</td></tr>
+        <tr><td>Graph node</td><td>A processing function in the LangGraph state machine.</td></tr>
+        <tr><td>Guardrail</td><td>A rule-based safety/reliability check applied around an AI workflow.</td></tr>
+        <tr><td>JSONL</td><td>Line-oriented JSON source format for the travel corpus.</td></tr>
+        <tr><td>LangChain tool</td><td>A Python callable decorated to use a standard tool interface.</td></tr>
+        <tr><td>LangGraph</td><td>Workflow graph library used to route/update conversation state.</td></tr>
+        <tr><td>LLM</td><td>Large language model; Google Gemini in this project.</td></tr>
+        <tr><td>Metadata filter</td><td>Structured retrieval constraint such as <code>{"city": "Goa"}</code>.</td></tr>
+        <tr><td>RAG</td><td>Retrieval-Augmented Generation: retrieve local facts then generate an answer with them.</td></tr>
+        <tr><td>Session state</td><td>Structured dictionary retained for one browser identifier between turns.</td></tr>
+        <tr><td>Top-k</td><td>Number of highest-ranked retrieved documents returned, such as six places or three blogs.</td></tr>
+        <tr><td>Vector store</td><td>Database specialized for storing/querying embeddings.</td></tr>
+      </tbody>
+    </table>
+    <div class="footer-note"><strong>Final takeaway.</strong> QuanTrip AI is not “just a prompt.” It is a layered application: a browser UI sends a message to FastAPI; FastAPI restores state and invokes a controlled LangGraph; that graph chooses deterministic or RAG/LLM-backed capability code; curated JSONL data is embedded into local Chroma collections; and the final plain-text reply returns to a safely formatted chat interface. Its strongest teaching point is the division of responsibility: LLMs handle language, while normal code retains control over workflow and facts.</div>
+  </main>
+</body>
+</html>
